@@ -1,0 +1,2999 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RCG Terminal v1.1 | Unified Trading</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .red-gradient {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+        }
+
+        @keyframes shine {
+            from {
+                left: -100%;
+            }
+
+            to {
+                left: 100%;
+            }
+        }
+
+        /* Premium Dropdown Styling */
+        .custom-select-container {
+            position: relative;
+            min-width: 180px;
+            user-select: none;
+        }
+
+        .custom-select-trigger {
+            background: white;
+            border: 2px solid #f1f5f9;
+            border-radius: 16px;
+            padding: 12px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 800;
+            color: #1e293b;
+            font-size: 13px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .custom-select-trigger:hover {
+            border-color: #e2e8f0;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .custom-select-trigger.active {
+            border-color: #0f172a;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.05);
+        }
+
+        .custom-select-options {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #f1f5f9;
+            border-radius: 20px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 8px;
+            animation: dropdownFadeIn 0.2s ease-out;
+        }
+
+        @keyframes dropdownFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .custom-option {
+            padding: 10px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            color: #64748b;
+            transition: all 0.15s;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .custom-option:hover {
+            background: #f8fafc;
+            color: #0f172a;
+            padding-left: 20px;
+        }
+
+        .custom-option.selected {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .custom-option-label {
+            flex: 1;
+        }
+
+        .custom-option-badge {
+            font-size: 9px;
+            background: #f1f5f9;
+            color: #94a3b8;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .price-up {
+            color: #10b981;
+            animation: flash-up 0.5s ease-out;
+        }
+
+        .price-down {
+            color: #ef4444;
+            animation: flash-down 0.5s ease-out;
+        }
+
+        @keyframes flash-up {
+            0% {
+                background: rgba(16, 185, 129, 0.2);
+            }
+
+            100% {
+                background: transparent;
+            }
+        }
+
+        @keyframes flash-down {
+            0% {
+                background: rgba(239, 68, 68, 0.2);
+            }
+
+            100% {
+                background: transparent;
+            }
+        }
+
+        #loading-splash {
+            position: fixed;
+            inset: 0;
+            background: #fff;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+    <div id="loading-splash">
+        <div
+            style="width: 48px; height: 48px; border: 4px solid #f3f3f3; border-top: 4px solid #dc2626; border-radius: 50%; animation: spin 1s linear infinite;">
+        </div>
+        <div
+            style="margin-top: 20px; font-family: 'Inter', sans-serif; font-weight: 900; color: #dc2626; letter-spacing: -0.05em;">
+            LOADING RCG TERMINAL...</div>
+        <style>
+            @keyframes spin {
+                0% {
+                    transform: rotate(0deg);
+                }
+
+                100% {
+                    transform: rotate(360deg);
+                }
+            }
+        </style>
+    </div>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useMemo, useRef } = React;
+
+
+
+        function TerminalSelect({ label, value, options, onChange, placeholder = "Select...", disabled = false }) {
+            const [isOpen, setIsOpen] = useState(false);
+            const containerRef = useRef(null);
+
+            useEffect(() => {
+                const handleClickOutside = (event) => {
+                    if (containerRef.current && !containerRef.current.contains(event.target)) {
+                        setIsOpen(false);
+                    }
+                };
+                document.addEventListener('mousedown', handleClickOutside);
+                return () => document.removeEventListener('mousedown', handleClickOutside);
+            }, []);
+
+            const selectedOption = options.find(opt => opt.value === value);
+
+            return (
+                <div className={`custom-select-container ${disabled ? 'opacity-40 pointer-events-none' : ''} h-fit`}
+                    ref={containerRef}>
+                    <div className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1.5 ml-1">{label}</div>
+                    <div className={`custom-select-trigger ${isOpen ? 'active' : ''}`} onClick={() => !disabled &&
+                        setIsOpen(!isOpen)}
+                    >
+                        <span className="truncate">{selectedOption ? selectedOption.label : placeholder}</span>
+                        <span className={`text-[10px] transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}>▼</span>
+                    </div>
+                    {isOpen && (
+                        <div className="custom-select-options">
+                            {options.length === 0 && <div className="p-4 text-xs text-slate-400 italic font-bold">No options available
+                            </div>}
+                            {options.map(opt => (
+                                <div key={opt.value} className={`custom-option ${value === opt.value ? 'selected' : ''}`} onClick={() => {
+                                    onChange(opt.value);
+                                    setIsOpen(false);
+                                }}
+                                >
+                                    <span className="custom-option-label">{opt.label}</span>
+                                    {opt.badge && <span className="custom-option-badge">{opt.badge}</span>}
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        function InteractiveCalendar({ value, onChange }) {
+            const [isOpen, setIsOpen] = useState(false);
+            const [viewDate, setViewDate] = useState(new Date());
+            const containerRef = useRef(null);
+
+            useEffect(() => {
+                const handleClickOutside = (event) => {
+                    if (containerRef.current && !containerRef.current.contains(event.target)) setIsOpen(false);
+                };
+                document.addEventListener('mousedown', handleClickOutside);
+                return () => document.removeEventListener('mousedown', handleClickOutside);
+            }, []);
+
+            const years = Array.from({ length: 31 }, (_, i) => 2026 + i);
+            const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+                "November", "December"];
+
+            const daysInMonth = (month, year) => new Date(year, month + 1, 0).getDate();
+            const firstDayOfMonth = (month, year) => new Date(year, month, 1).getDay();
+
+            const changeMonth = (delta) => {
+                let m = viewDate.getMonth() + delta;
+                let y = viewDate.getFullYear();
+                if (m > 11) { m = 0; y++; }
+                if (m < 0) { m = 11; y--; } if (y < 2026 || y > 2056) return;
+                setViewDate(new Date(y, m, 1));
+            };
+
+            const selectDate = (day) => {
+                const newDate = new Date(viewDate.getFullYear(), viewDate.getMonth(), day);
+                onChange(newDate);
+                setIsOpen(false);
+            };
+
+            const dayName = value.toLocaleDateString('en-US', { weekday: 'long' });
+            const dayNum = value.getDate();
+            const monthShort = value.toLocaleDateString('en-US', { month: 'short' });
+            const yearNum = value.getFullYear();
+
+            const renderCalendar = () => {
+                const month = viewDate.getMonth();
+                const year = viewDate.getFullYear();
+                const totalDays = daysInMonth(month, year);
+                const startDay = firstDayOfMonth(month, year);
+                const days = [];
+
+                for (let i = 0; i < startDay; i++) days.push(<div key={`empty-${i}`} className="h-8 w-8">
+                </div>);
+                for (let i = 1; i <= totalDays; i++) {
+                    const isSelected = value.getDate() === i && value.getMonth() === month && value.getFullYear() === year;
+                    days.push(
+                        <button
+                            key={i}
+                            onClick={() => selectDate(i)}
+                            className={`h-8 w-8 rounded-xl text-[10px] font-black transition-all ${isSelected ? 'bg-red-600 text-white shadow-lg shadow-red-500/30' : 'text-slate-600 hover:bg-slate-100'}`}
+                        >
+                            {i}
+                        </button>
+                    );
+                }
+                return days;
+            };
+
+            return (
+                <div className="relative" ref={containerRef}>
+                    {/* WIDGET TRIGGER */}
+                    <div onClick={() => setIsOpen(!isOpen)}
+                        className="flex items-center gap-4 bg-white p-2 pr-6 rounded-[24px] border-2 border-slate-100
+                        shadow-sm transition-all hover:shadow-xl hover:-translate-y-1 group cursor-pointer
+                        active:scale-95"
+                    >
+                        <div
+                            className="flex flex-col items-center justify-center w-14 h-14 bg-slate-900 rounded-2xl shadow-xl border border-slate-800 overflow-hidden">
+                            <div
+                                className="w-full bg-red-600 text-[8px] font-black text-white text-center py-0.5 uppercase tracking-widest">
+                                {monthShort}
+                            </div>
+                            <div className="text-xl font-black text-white leading-none py-1.5 tabular-nums">
+                                {dayNum}
+                            </div>
+                            <div
+                                className="w-full bg-slate-800 text-[7px] font-bold text-slate-500 text-center py-0.5 uppercase">
+                                {yearNum}
+                            </div>
+                        </div>
+                        <div className="flex flex-col">
+                            <span
+                                className="text-xs font-black text-slate-900 uppercase tracking-tighter group-hover:text-red-600 transition-colors">{dayName}</span>
+                            <span
+                                className="text-[9px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1">
+                                Change Date <span className="animate-bounce">▼</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    {/* CALENDAR DROPDOWN */}
+                    {isOpen && (
+                        <div
+                            className="absolute top-[100%] right-0 mt-4 bg-white border border-slate-100 rounded-[32px] shadow-2xl z-[100] w-[300px] p-6 overflow-hidden animate-in fade-in slide-in-from-top-4 duration-200">
+                            <div className="flex justify-between items-center mb-6">
+                                <div className="flex flex-col">
+                                    <span
+                                        className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">{viewDate.getFullYear()}</span>
+                                    <span
+                                        className="text-lg font-black text-slate-900 leading-none">{months[viewDate.getMonth()]}</span>
+                                </div>
+                                <div className="flex gap-2">
+                                    <button onClick={() => changeMonth(-1)} className="p-2 hover:bg-slate-50 rounded-xl
+                                    text-slate-400">◀</button>
+                                    <button onClick={() => changeMonth(1)} className="p-2 hover:bg-slate-50 rounded-xl
+                                    text-slate-400">▶</button>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-3 gap-2 mb-6">
+                                <select
+                                    className="col-span-2 bg-slate-50 border border-slate-100 rounded-xl px-2 py-1.5 text-[10px] font-black uppercase outline-none"
+                                    value={viewDate.getMonth()} onChange={(e) => setViewDate(new Date(viewDate.getFullYear(),
+                                        parseInt(e.target.value), 1))}
+                                >
+                                    {months.map((m, i) => <option key={m} value={i}>{m}</option>)}
+                                </select>
+                                <select
+                                    className="bg-slate-50 border border-slate-100 rounded-xl px-2 py-1.5 text-[10px] font-black outline-none"
+                                    value={viewDate.getFullYear()} onChange={(e) => setViewDate(new
+                                        Date(parseInt(e.target.value), viewDate.getMonth(), 1))}
+                                >
+                                    {years.map(y => <option key={y} value={y}>{y}</option>)}
+                                </select>
+                            </div>
+
+                            <div className="grid grid-cols-7 gap-1 text-center mb-2">
+                                {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => (
+                                    <div key={i} className="text-[8px] font-black text-slate-300 uppercase">{d}</div>
+                                ))}
+                            </div>
+                            <div className="grid grid-cols-7 gap-1">
+                                {renderCalendar()}
+                            </div>
+
+                            <div className="mt-6 pt-4 border-t border-slate-50 flex justify-between items-center">
+                                <button onClick={() => { onChange(new Date()); setViewDate(new Date()); }}
+                                    className="text-[10px] font-black text-red-600 uppercase hover:underline">Today</button>
+                                <span className="text-[9px] font-bold text-slate-300 uppercase">2026 - 2056 Range</span>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+
+        }
+
+        function App() {
+            const [view, setView] = useState('login'); // 'login', 'sync', 'dashboard'
+            const [user, setUser] = useState(null);
+            const [syncProgress, setSyncProgress] = useState({ percent: 0, message: '', segments: {} });
+            const [marketData, setMarketData] = useState({});
+            const [lastUpdate, setLastUpdate] = useState(null);
+            const [isConnected, setIsConnected] = useState(false);
+            const marketDataRef = useRef({});
+            const lastUpdateRef = useRef(0);
+            const tickCountRef = useRef(0);
+
+            useEffect(() => {
+                // Remove loading splash when App mounts
+                const splash = document.getElementById('loading-splash');
+                if (splash) {
+                    splash.style.transition = 'opacity 0.5s ease-out';
+                    splash.style.opacity = '0';
+                    setTimeout(() => splash.remove(), 500);
+                }
+
+                // Initialize Socket with robust options
+                const socket = io({
+                    transports: ['websocket', 'polling'],
+                    reconnectionAttempts: 10,
+                    timeout: 10000
+                });
+
+                socket.on('connect', () => {
+                    console.log("[Socket] Connected to server!", socket.id);
+                    setIsConnected(true);
+                });
+
+                socket.on('disconnect', (reason) => {
+                    console.warn("[Socket] Disconnected:", reason);
+                    setIsConnected(false);
+                });
+
+                socket.on('connect_error', (err) => {
+                    console.error("[Socket] Connection Error:", err.message);
+                });
+
+                socket.on('sync_progress', (data) => {
+                    if (data.segment === "System" && data.step === "done") {
+                        setSyncProgress(prev => ({ ...prev, percent: 100, message: 'Sync Complete!' }));
+                        setTimeout(() => setView('dashboard'), 1000);
+                        return;
+                    }
+                    setSyncProgress(prev => ({
+                        percent: data.percent || prev.percent,
+                        message: data.message || prev.message,
+                        segments: { ...prev.segments, [data.segment]: data }
+                    }));
+                });
+
+                socket.on('market_data', (data) => {
+                    try {
+                        const parsed = typeof data === 'string' ? JSON.parse(data) : data;
+                        // Handle list (from bulk poll) or single
+                        const list = parsed.listQuotes || [parsed.MarketData || parsed.IndexData || parsed.Touchline || parsed];
+
+                        list.forEach(tick => {
+                            if (!tick) return;
+                            const t = typeof tick === 'string' ? JSON.parse(tick) : tick;
+                            const id = String(t.ExchangeInstrumentID || t.Token || t.exchangeInstrumentID);
+                            if (!id) return;
+
+                            const price = parseFloat(t.LastTradedPrice || t.lastTradedPrice || t.IndexValue || t.indexValue || t.LTP
+                                || t.ltp || 0);
+                            if (!price) return;
+
+                            // 1. Sync React State (for eventual re-renders)
+                            const prev = marketDataRef.current[id] || {};
+                            const oldPrice = prev.LastTradedPrice || prev.IndexValue || 0;
+                            marketDataRef.current[id] = { ...prev, ...t, LastTradedPrice: price, IndexValue: price };
+
+                            // 2. DIRECT DOM MANIPULATION (The Secret Sauce)
+                            if (Math.abs(price - oldPrice) > 0.0001) {
+                                const isUp = price >= oldPrice;
+                                const fmt = '₹' + price.toLocaleString('en-IN', { minimumFractionDigits: 2 });
+                                const fmtRaw = price.toLocaleString('en-IN', { minimumFractionDigits: 2 });
+                                const close = t.Close || t.close || price;
+                                const pct = close ? ((price - close) / close * 100) : 0;
+                                const pctFmt = (isUp ? '▲ ' : '▼ ') + Math.abs(pct).toFixed(2) + '%';
+
+                                // A. Watchlist Items
+                                const rowEl = document.getElementById('price-item-' + id);
+                                if (rowEl) {
+                                    rowEl.innerText = fmt;
+                                    rowEl.className = `text-3xl font-black tabular-nums transition-all duration-75 ${isUp ?
+                                        'text-emerald-500' : 'text-rose-500'}`;
+                                    const pctEl = document.getElementById('pct-item-' + id);
+                                    if (pctEl) {
+                                        pctEl.innerText = pctFmt;
+                                        pctEl.className = `text-[10px] font-bold ${isUp ? 'text-emerald-500' : 'text-rose-500'}`;
+                                    }
+                                }
+
+                                // B. Sidebar Tickers (Indices)
+                                const sideEl = document.getElementById('price-sidebar-' + id);
+                                if (sideEl) {
+                                    sideEl.innerText = fmtRaw;
+                                    const card = document.getElementById('card-sidebar-' + id);
+                                    if (card) {
+                                        card.className = `p-6 border rounded-[30px] transition-all shadow-sm ${isUp ? 'bg-emerald-50/40 border-emerald-100' : 'bg-rose-50/40 border-rose-100'}`;
+                                    }
+                                }
+
+                                // C. Header Tickers (Indices)
+                                const headEl = document.getElementById('price-compact-' + id);
+                                if (headEl) {
+                                    headEl.innerText = fmtRaw;
+                                    const hCard = document.getElementById('card-compact-' + id);
+                                    if (hCard) {
+                                        hCard.className = `flex flex-col px-4 py-1.5 rounded-2xl border transition-all min-w-[140px] ${isUp ?
+                                            'bg-emerald-50/50 border-emerald-100' : 'bg-rose-50/50 border-rose-100'}`;
+                                    }
+                                }
+                            }
+                        });
+                        tickCountRef.current += list.length;
+                    } catch (e) { console.error(e); }
+                });
+
+                // Ultra-High performance animation loop
+                let rafId;
+                const updateUI = (timestamp) => {
+                    if (timestamp - lastUpdateRef.current > 33) { // 33ms = 30 FPS
+                        setMarketData({ ...marketDataRef.current });
+                        setLastUpdate(new Date().toLocaleTimeString());
+                        lastUpdateRef.current = timestamp;
+                    }
+                    rafId = requestAnimationFrame(updateUI);
+                };
+                rafId = requestAnimationFrame(updateUI);
+
+                return () => {
+                    socket.disconnect();
+                    cancelAnimationFrame(rafId);
+                };
+            }, []);
+
+            if (view === 'login') return <LoginView onLoginSuccess={(u, syncNeeded) => {
+                setUser(u);
+                if (syncNeeded) { setView('sync'); fetch('/start_sync', { method: 'POST' }); }
+                else setView('dashboard');
+            }} />;
+
+            if (view === 'sync') return <SyncView progress={syncProgress} />;
+
+            console.log("Rendering DashboardLayout", user, isConnected);
+            return <DashboardLayout user={user} marketData={marketData} isConnected={isConnected}
+                lastUpdate={lastUpdate} onLogout={async () => {
+                    await fetch('/logout'); window.location.reload();
+                }}
+            />;
+        }
+
+        function DashboardLayout({ user, marketData, isConnected, lastUpdate, onLogout }) {
+            const [activeTab, setActiveTab] = useState('watchlist');
+            const [selectedChartItem, setSelectedChartItem] = useState(null);
+
+            return (
+                <div className="flex h-screen max-w-[1600px] mx-auto overflow-hidden bg-[#f8fafc]">
+                    <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} onLogout={onLogout} />
+                    <main
+                        className="flex-1 flex flex-col overflow-hidden relative bg-white m-4 ml-0 rounded-[40px] shadow-sm border border-slate-100">
+                        {/* Live Status Bar */}
+                        <div
+                            className="absolute top-6 right-10 z-50 flex items-center gap-4 bg-white/80 backdrop-blur-md px-4 py-2 rounded-full border border-slate-100 shadow-sm">
+                            <div className="flex items-center gap-2">
+                                <div className={`w-2 h-2 rounded-full ${isConnected
+                                    ? 'bg-emerald-500 animate-pulse' : 'bg-rose-500'}`}></div>
+                                <span
+                                    className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{isConnected
+                                        ? 'Live' : 'Offline'}</span>
+                            </div>
+                            <div className="h-3 w-[1px] bg-slate-200"></div>
+                            <span className="text-lg font-black text-slate-900 tabular-nums">{lastUpdate ||
+                                'Waiting...'}</span>
+                        </div>
+                        {activeTab === 'watchlist' &&
+                            <WatchlistTab marketData={marketData} setSelectedChartItem={setSelectedChartItem} />}
+                        {activeTab === 'optionchain' &&
+                            <OptionChainTab marketData={marketData} setSelectedChartItem={setSelectedChartItem} />}
+                        {activeTab === 'profile' &&
+                            <PlaceholderTab title="My Profile" icon="👤" />}
+                        {activeTab === 'marketwatch' &&
+                            <StraddleWatch setSelectedChartItem={setSelectedChartItem} />}
+                        {activeTab === 'premarket' &&
+                            <PreMarketTab setSelectedChartItem={setSelectedChartItem} />}
+                        {activeTab === 'settings' &&
+                            <PlaceholderTab title="Settings" icon="⚙️" />}
+                    </main>
+                    {selectedChartItem && <TradingChart item={selectedChartItem} marketData={marketData} onClose={() => setSelectedChartItem(null)} />}
+                </div>
+            );
+        }
+
+        function OptionChainTab({ marketData, setSelectedChartItem }) {
+            const [scrip, setScrip] = useState('');
+            const [expiry, setExpiry] = useState('');
+            const [expiries, setExpiries] = useState([]);
+            const [chain, setChain] = useState([]);
+            const [loading, setLoading] = useState(false);
+            const [searchResults, setSearchResults] = useState([]);
+            const [searchQuery, setSearchQuery] = useState('');
+            const [underlyingToken, setUnderlyingToken] = useState(null);
+            const [underlyingSegment, setUnderlyingSegment] = useState(null);
+
+            const searchScrip = async (q) => {
+                setSearchQuery(q);
+                if (q.length > 1) {
+                    const r = await fetch(`/search?query=${q}`);
+                    const d = await r.json();
+
+                    // Group by Symbol to eliminate duplicates and handle SPOT vs OPT naming
+                    const symbolMap = {};
+                    (d.result || []).forEach(item => {
+                        let sym = item.CompanyName;
+                        if (!sym) return;
+
+                        if (sym === 'Nifty 50') sym = 'NIFTY';
+                        if (sym === 'Nifty Bank') sym = 'BANKNIFTY';
+                        if (sym === 'SENSEX') sym = 'SENSEX';
+
+                        const isSpot = item.Label === 'SPOT' || item.ExchangeSegment === 'NSECM' || item.ExchangeSegment
+                            === 1;
+                        if (!symbolMap[sym] || isSpot) {
+                            symbolMap[sym] = {
+                                id: item.ExchangeInstrumentID,
+                                segment: item.ExchangeSegment,
+                                name: sym,
+                                label: sym,
+                                category: isSpot ? 'Index/Cash' : (item.Label === 'OPT' ? 'Options Underlying' : 'Other')
+                            };
+                        }
+                    });
+
+                    setSearchResults(Object.values(symbolMap).sort((a, b) => a.name.localeCompare(b.name)));
+                } else setSearchResults([]);
+            };
+
+            const selectScrip = async (res) => {
+                let name = res.name;
+                let uToken = res.id;
+                let uSeg = res.segment;
+
+                // FORCE Correct Spot Tokens for Indices to avoid Futures/Options mixups
+                if (name === 'NIFTY') { uToken = '26000'; uSeg = '1'; }
+                else if (name === 'BANKNIFTY') { uToken = '26009'; uSeg = '1'; }
+                else if (name === 'FINNIFTY') { uToken = '26037'; uSeg = '1'; }
+                else if (name === 'SENSEX') { uToken = '26065'; uSeg = '11'; }
+
+                setScrip(name);
+                setUnderlyingToken(uToken);
+                setUnderlyingSegment(uSeg);
+                setSearchQuery(name);
+                setSearchResults([]);
+                setLoading(true);
+                try {
+                    const r = await fetch(`/options/expiries?scrip=${name}`);
+                    const d = await r.json();
+                    setExpiries(d.result || []);
+                    if (d.result && d.result.length > 0) setExpiry(d.result[0]);
+                } catch (e) { console.error(e); }
+                setLoading(false);
+            };
+
+            const fetchChain = async () => {
+                if (!scrip || !expiry) return;
+                setLoading(true);
+                try {
+                    const r = await
+                        fetch(`/options/chain?scrip=${scrip}&expiry=${expiry}&underlying_token=${underlyingToken}&underlying_segment=${underlyingSegment}`);
+                    const d = await r.json();
+                    const strikes = {};
+                    (d.result || []).forEach(item => {
+                        const s = item.strike_price;
+                        if (!strikes[s]) strikes[s] = { strike: s, CE: null, PE: null };
+                        if (item.option_type === 3) strikes[s].CE = item;
+                        else if (item.option_type === 4) strikes[s].PE = item;
+                    });
+                    setChain(Object.values(strikes).sort((a, b) => a.strike - b.strike));
+                } catch (e) { console.error(e); }
+                setLoading(false);
+            };
+
+            return (
+                <div className="flex flex-col h-full bg-[#f8fafc]">
+                    <header className="p-6 bg-white border-b border-slate-100 flex-shrink-0">
+                        <div className="flex flex-wrap items-center justify-between gap-6 mb-6">
+                            <div className="flex items-center gap-4">
+                                <span
+                                    className="text-3xl font-black text-slate-900 uppercase tracking-tighter">Option
+                                    Chain</span>
+                                {loading && <div className="animate-spin text-blue-600 text-xl font-black">⚙️
+                                </div>}
+                            </div>
+                            {underlyingToken && marketData[underlyingToken] && (
+                                <div
+                                    className="bg-slate-50 border border-slate-100 px-6 py-3 rounded-2xl flex items-center gap-6 shadow-sm">
+                                    <div className="flex flex-col">
+                                        <span
+                                            className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">{scrip}
+                                            SPOT</span>
+                                        <span className="text-lg font-black text-slate-900 tabular-nums">
+                                            ₹{(marketData[underlyingToken].LastTradedPrice ||
+                                                marketData[underlyingToken].IndexValue || 0).toFixed(2)}
+                                        </span>
+                                    </div>
+                                    <div className="h-8 w-[1px] bg-slate-200"></div>
+                                    <div className={`flex flex-col items-end
+                                            ${(marketData[underlyingToken].PercentChange || 0) >= 0 ? 'text-emerald-600'
+                                            : 'text-rose-600'}`}>
+                                        <span
+                                            className="text-[10px] font-black uppercase tracking-[0.2em]">Change</span>
+                                        <span className="text-sm font-black tracking-tighter">
+                                            {(marketData[underlyingToken].PercentChange || 0).toFixed(2)}%
+                                        </span>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="flex flex-wrap items-end gap-3">
+                            <div className="relative w-64">
+                                <div
+                                    className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1.5 ml-1">
+                                    Search Scrip</div>
+                                <input type="text" placeholder="Type Scrip (e.g. NIFTY)"
+                                    className="w-full bg-white border-2 border-slate-100 rounded-2xl px-5 py-3 text-sm font-bold focus:border-blue-500 outline-none transition-all shadow-sm"
+                                    value={searchQuery} onChange={(e) => searchScrip(e.target.value)}
+                                />
+                                {searchResults.length > 0 && (
+                                    <div
+                                        className="absolute top-[100%] left-0 right-0 mt-2 bg-white border border-slate-100 rounded-2xl shadow-2xl z-50 max-h-60 overflow-y-auto p-2">
+                                        {searchResults.map(res => (
+                                            <div key={res.name}
+                                                className="p-3 hover:bg-slate-50 cursor-pointer rounded-xl font-bold text-xs flex justify-between items-center"
+                                                onClick={() => selectScrip(res)}>
+                                                <div className="flex flex-col">
+                                                    <span
+                                                        className="text-slate-900 group-hover:text-blue-600 transition-colors">{res.label}</span>
+                                                    <span className="text-[10px] text-slate-400 font-medium">Select for
+                                                        Option Chain</span>
+                                                </div>
+                                                <span
+                                                    className="text-[9px] bg-slate-100 px-2 py-0.5 rounded text-slate-400 font-black uppercase">{res.category}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+
+                            <TerminalSelect label="Expiry Date" value={expiry} options={expiries.map(e => ({
+                                value: e, label: new Date(e).toLocaleDateString('en-IN', {
+                                    day: '2-digit',
+                                    month: 'short', year: 'numeric'
+                                })
+                            }))}
+                                onChange={setExpiry}
+                                disabled={expiries.length === 0}
+                                placeholder="Select Expiry"
+                            />
+
+                            <button onClick={fetchChain} disabled={!scrip || !expiry || loading}
+                                className="h-[46px] bg-blue-600 text-white font-black text-xs uppercase tracking-widest px-8 rounded-2xl hover:bg-blue-700 transition-all flex items-center gap-2 shadow-lg shadow-blue-500/20 active:scale-95 disabled:opacity-50">
+                                {loading ? 'Fetching...' : 'Get Option Chain'}
+                            </button>
+                        </div>
+                    </header>
+
+                    <div className="flex-1 overflow-auto p-6">
+                        {chain.length > 0 ? (
+                            <div
+                                className="bg-white rounded-[32px] border border-slate-100 shadow-xl overflow-hidden">
+                                <table className="w-full border-collapse text-xs">
+                                    <thead className="sticky top-0 z-10">
+                                        <tr
+                                            className="bg-slate-900 text-white font-black uppercase tracking-widest text-[10px]">
+                                            <th colSpan="5" className="p-3 border-r border-slate-700">CALL OPTIONS
+                                            </th>
+                                            <th className="p-3 bg-slate-800">STRIKE</th>
+                                            <th colSpan="5" className="p-3 border-l border-slate-700">PUT OPTIONS
+                                            </th>
+                                        </tr>
+                                        <tr
+                                            className="bg-slate-50 text-slate-400 font-black uppercase tracking-tighter text-[9px] border-b border-slate-100">
+                                            <th className="p-2 w-20">OI</th>
+                                            <th className="p-2 w-16">% CHG</th>
+                                            <th className="p-2 w-24 text-right">LTP</th>
+                                            <th className="p-2 w-10 text-center">B</th>
+                                            <th className="p-2 w-10 border-r border-slate-100 text-center">S</th>
+                                            <th className="p-2 bg-slate-100 text-slate-900 w-24">Price</th>
+                                            <th className="p-2 w-10 border-l border-slate-100 text-center">B</th>
+                                            <th className="p-2 w-10 text-center">S</th>
+                                            <th className="p-2 w-24 text-left">LTP</th>
+                                            <th className="p-2 w-16 text-center">% CHG</th>
+                                            <th className="p-2 w-20 text-center">OI</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-slate-50">
+                                        {(() => {
+                                            // Robust ATM Finder with strict string casting
+                                            let underlyingPrice = 0;
+                                            const uKey = String(underlyingToken);
+                                            if (uKey && marketData[uKey]) {
+                                                const u = marketData[uKey];
+                                                underlyingPrice = u.LastTradedPrice || u.IndexValue || 0;
+                                            }
+
+                                            // If price is missing for more than 3 seconds after loading, maybe default to middle of chain?
+                                            // For now, if no price, we can't calculate ATM.
+
+                                            // Fallback for visual debugging
+                                            if (!underlyingPrice && underlyingToken) {
+                                                return (
+                                                    <tr>
+                                                        <td colSpan="11"
+                                                            className="p-8 text-center text-slate-400 font-bold animate-pulse">
+                                                            Waiting for Spot Price ({uKey})...
+                                                        </td>
+                                                    </tr>
+                                                );
+                                            }
+
+                                            const atmStrike = (underlyingPrice > 0 && chain.length > 0)
+                                                ? (chain.reduce((prev, curr) => Math.abs(curr.strike - underlyingPrice) < Math.abs(prev.strike - underlyingPrice) ? curr : prev).strike)
+                                                : null;
+
+                                            // Limit to 20 strikes above and below ATM
+                                            let displayChain = chain;
+                                            if (atmStrike) {
+                                                const atmIndex = chain.findIndex(row => row.strike === atmStrike);
+                                                if (atmIndex !== -1) {
+                                                    const start = Math.max(0, atmIndex - 20);
+                                                    const end = Math.min(chain.length, atmIndex + 21);
+                                                    displayChain = chain.slice(start, end);
+                                                }
+                                            }
+
+                                            return displayChain.map(row => (
+                                                <OptionChainRow key={row.strike} row={row} marketData={marketData}
+                                                    isATM={row.strike === atmStrike} onChart={setSelectedChartItem} />
+                                            ));
+                                        })()}
+                                    </tbody>
+                                </table>
+                            </div>
+                        ) : (
+                            <div className="flex flex-col items-center justify-center py-32 text-center">
+                                <div className="text-6xl mb-6 opacity-20">⛓️</div>
+                                <h3 className="text-2xl font-black text-slate-800 mb-2">Option Chain Analysis</h3>
+                                <p className="text-slate-400 font-bold max-w-sm mx-auto">
+                                    Search for an underlying scrip and select an expiry to view the live option
+                                    chain.
+                                </p>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            );
+        }
+
+        function OptionChainRow({ row, marketData, isATM, onChart }) {
+            const ceTick = marketData[String(row.CE?.exchange_instrument_id)] || {};
+            const peTick = marketData[String(row.PE?.exchange_instrument_id)] || {};
+
+            const PriceCell = ({ tick, isCall }) => {
+                const ltp = tick.LastTradedPrice || 0;
+                const pct = tick.PercentChange || 0;
+                const oi = tick.OpenInterest || 0;
+
+                const prevPriceRef = useRef(ltp);
+                const [flash, setFlash] = useState('');
+
+                useEffect(() => {
+                    if (ltp > 0 && ltp !== prevPriceRef.current) {
+                        setFlash(ltp > prevPriceRef.current ? 'price-up' : 'price-down');
+                        prevPriceRef.current = ltp;
+                        const timer = setTimeout(() => setFlash(''), 200);
+                        return () => clearTimeout(timer);
+                    }
+                }, [ltp]);
+
+                if (isCall) {
+                    return (
+                        <>
+                            <td className="p-2 text-center text-slate-500 font-bold">
+                                {oi > 0 ? (oi >= 1000 ? (oi / 1000).toFixed(1) + 'k' : oi) : '--'}
+                            </td>
+                            <td className={`p-2 text-center font-bold ${pct >= 0 ? 'text-emerald-500' :
+                                'text-rose-500'}`}>{pct.toFixed(2)}%</td>
+                            <td className={`p-2 text-right font-black tabular-nums text-sm ${flash}`}>{ltp > 0 ? '₹' +
+                                ltp.toFixed(2) : '--'}</td>
+                            <td className="p-1"><button
+                                className="w-full py-1.5 bg-sky-50 text-sky-600 rounded-lg font-black hover:bg-sky-600 hover:text-white transition-all">B</button>
+                            </td>
+                            <td className="p-1 border-r border-slate-100 flex gap-1 items-center">
+                                <button className="flex-1 py-1.5 bg-rose-50 text-rose-600 rounded-lg font-black hover:bg-rose-600 hover:text-white transition-all">S</button>
+                                <button onClick={() => onChart({ id: row.CE?.exchange_instrument_id, name: row.CE?.description, segment: 2 })} className="p-1 px-2 bg-slate-50 text-slate-400 rounded-lg hover:bg-slate-200 transition-all text-xs" title="View CE Chart">📈</button>
+                            </td>
+                        </>
+                    );
+                } else {
+                    return (
+                        <>
+                            <td className="p-1 border-l border-slate-100 flex gap-1 items-center">
+                                <button onClick={() => onChart({ id: row.PE?.exchange_instrument_id, name: row.PE?.description, segment: 2 })} className="p-1 px-2 bg-slate-50 text-slate-400 rounded-lg hover:bg-slate-200 transition-all text-xs" title="View PE Chart">📈</button>
+                                <button className="flex-1 py-1.5 bg-sky-50 text-sky-600 rounded-lg font-black hover:bg-sky-600 hover:text-white transition-all">B</button>
+                            </td>
+                            <td className="p-1 text-center">
+                                <button className="w-full py-1.5 bg-rose-50 text-rose-600 rounded-lg font-black hover:bg-rose-600 hover:text-white transition-all">S</button>
+                            </td>
+                            <td className={`p-2 text-left font-black tabular-nums text-sm ${flash}`}>{ltp > 0 ? '₹' +
+                                ltp.toFixed(2) : '--'}</td>
+                            <td className={`p-2 text-center font-bold ${pct >= 0 ? 'text-emerald-500' :
+                                'text-rose-500'}`}>{pct.toFixed(2)}%</td>
+                            <td className="p-2 text-center text-slate-500 font-bold">
+                                {oi > 0 ? (oi >= 1000 ? (oi / 1000).toFixed(1) + 'k' : oi) : '--'}
+                            </td>
+                        </>
+                    );
+                }
+            };
+
+            return (
+                <tr className={`transition-all group ${isATM
+                    ? 'bg-amber-50/80 ring-2 ring-inset ring-amber-200 relative z-20' : 'hover:bg-slate-50/50'
+                    }`}>
+                    <PriceCell tick={ceTick} isCall={true} />
+                    <td className={`p-2 font-black text-center text-sm transition-all ${isATM
+                        ? 'bg-amber-500 text-white scale-110 shadow-lg relative'
+                        : 'bg-slate-50 text-slate-900 group-hover:bg-slate-100'}`}>
+                        {row.strike}
+                    </td>
+                    <PriceCell tick={peTick} isCall={false} />
+                </tr>
+            );
+        }
+
+        // Optimize rendering to prevent lag with large chains
+        OptionChainRow = React.memo(OptionChainRow, (prev, next) => {
+            const prevCe = prev.marketData[prev.row.CE?.exchange_instrument_id];
+            const nextCe = next.marketData[next.row.CE?.exchange_instrument_id];
+            const prevPe = prev.marketData[prev.row.PE?.exchange_instrument_id];
+            const nextPe = next.marketData[next.row.PE?.exchange_instrument_id];
+
+            return (
+                prev.isATM === next.isATM &&
+                prevCe?.LastTradedPrice === nextCe?.LastTradedPrice &&
+                prevPe?.LastTradedPrice === nextPe?.LastTradedPrice
+            );
+        });
+
+        function StraddleWatch({ setSelectedChartItem }) {
+            const [config, setConfig] = useState({});
+            const [symbol, setSymbol] = useState('');
+            const [strategy, setStrategy] = useState('ALL');
+            const [timeFilter, setTimeFilter] = useState('');
+            const [matrixData, setMatrixData] = useState([]);
+            const [loading, setLoading] = useState(true);
+            const [error, setError] = useState(null);
+
+            const officialTimes = ["09:20", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30",
+                "13:00", "13:30", "14:00", "14:30", "15:00", "15:15", "15:30"];
+
+            useEffect(() => {
+                setLoading(true);
+                fetch('/straddle/config')
+                    .then(r => r.json())
+                    .then(data => {
+                        setConfig(data || {});
+                        setLoading(false);
+                    })
+                    .catch(e => {
+                        setError(`Failed to load config: ${e.message}`);
+                        setLoading(false);
+                    });
+            }, []);
+
+            const fetchMatrix = () => {
+                if (!symbol) {
+                    alert('Please select a symbol first.');
+                    return;
+                }
+                setLoading(true);
+                setError(null);
+                fetch(`/straddle/matrix?strategy=${strategy}&symbol=${symbol}`)
+                    .then(r => {
+                        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+                        return r.json();
+                    })
+                    .then(d => {
+                        setMatrixData(d.data || []);
+                        setLoading(false);
+                    })
+                    .catch(e => {
+                        console.error("Matrix fetch failed", e);
+                        setError(`Failed to load matrix: ${e.message}`);
+                        setLoading(false);
+                    });
+            };
+
+            const pivot = useMemo(() => {
+                const formatExpiry = (str) => {
+                    if (!str) return str;
+                    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+                    const d = new Date(str);
+                    if (isNaN(d.getTime())) return str;
+                    const day = String(d.getDate()).padStart(2, '0');
+                    const month = months[d.getMonth()];
+                    const year = d.getFullYear();
+                    return `${day}-${month}-${year}`;
+                };
+
+                if (!matrixData || matrixData.length === 0) return {
+                    dtes: [], expiries: [], prices: {},
+                    changes: {}, columnAverages: {}, changeColAverages: {}, gapData: {}, gapColAverages: {}
+                };
+
+                const prices = {};
+                const closingPrices = {};
+                const openingPrices = {};
+                const expirySet = new Set();
+                const dteSet = new Set();
+
+                matrixData.forEach(d => {
+                    const rawExp = d.expiry_date;
+                    const dte = d.remaining_days;
+                    if (rawExp !== undefined && dte !== undefined) {
+                        const exp = formatExpiry(rawExp);
+                        const key = `${exp}|${dte}`;
+
+                        expirySet.add(exp);
+                        dteSet.add(dte);
+
+                        if (d.time_str === '15:30') closingPrices[key] = d.straddle_price;
+                        if (d.time_str === '09:15' || d.time_str === '09:20') openingPrices[key] = d.straddle_price;
+
+                        if (timeFilter && d.time_str !== timeFilter) return;
+
+                        if (!prices[key]) prices[key] = [];
+                        prices[key].push(d.straddle_price);
+                    }
+                });
+
+                const dtes = [...dteSet].sort((a, b) => b - a);
+                const expiries = [...expirySet].sort((a, b) => {
+                    const da = new Date(a).getTime() || 0;
+                    const db = new Date(b).getTime() || 0;
+                    return da - db;
+                });
+
+                const averagedPrices = {};
+                const colAverages = {};
+                const changes = {};
+
+                dtes.forEach(dte => {
+                    let sum = 0, count = 0;
+                    expiries.forEach(exp => {
+                        const key = `${exp}|${dte}`;
+                        if (prices[key]) {
+                            const avg = prices[key].reduce((a, b) => a + b, 0) / prices[key].length;
+                            averagedPrices[key] = avg;
+                            sum += avg;
+                            count++;
+                        }
+                    });
+                    if (count > 0) colAverages[dte] = sum / count;
+                });
+
+                expiries.forEach(exp => {
+                    for (let i = 0; i < dtes.length; i++) {
+                        const currentDte = dtes[i];
+                        const currentKey = `${exp}|${currentDte}`;
+                        const valCurrent = averagedPrices[currentKey];
+
+                        if (valCurrent === undefined) continue;
+
+                        let isOldest = true;
+                        let prevVal = undefined;
+
+                        for (let j = i - 1; j >= 0; j--) {
+                            const pk = `${exp}|${dtes[j]}`;
+                            if (averagedPrices[pk] !== undefined) {
+                                isOldest = false;
+                                prevVal = averagedPrices[pk];
+                                break;
+                            }
+                        }
+
+                        if (isOldest) {
+                            changes[currentKey] = { type: 'base', val: valCurrent };
+                        } else {
+                            changes[currentKey] = { type: 'change', val: valCurrent - prevVal };
+                        }
+                    }
+                });
+
+                const changeColAverages = {};
+                dtes.forEach(dte => {
+                    let sum = 0, count = 0;
+                    expiries.forEach(exp => {
+                        const data = changes[`${exp}|${dte}`];
+                        if (data && data.type === 'change') {
+                            sum += data.val;
+                            count++;
+                        }
+                    });
+                    if (count > 0) changeColAverages[dte] = sum / count;
+                });
+
+                const gapData = {};
+                expiries.forEach(exp => {
+                    for (let i = 0; i < dtes.length; i++) {
+                        const currentDte = dtes[i];
+                        const currentKey = `${exp}|${currentDte}`;
+
+                        let isOldest = true;
+                        for (let j = i - 1; j >= 0; j--) {
+                            const pk = `${exp}|${dtes[j]}`;
+                            if (closingPrices[pk] !== undefined || openingPrices[pk] !== undefined) {
+                                isOldest = false;
+                                break;
+                            }
+                        }
+
+                        if (isOldest) {
+                            const closeVal = closingPrices[currentKey];
+                            if (closeVal !== undefined) {
+                                gapData[currentKey] = { type: 'base', val: closeVal };
+                            }
+                        } else {
+                            const opVal = openingPrices[currentKey];
+                            if (opVal !== undefined) {
+                                let prevClose = undefined;
+                                for (let j = i - 1; j >= 0; j--) {
+                                    const pk = `${exp}|${dtes[j]}`;
+                                    if (closingPrices[pk] !== undefined) {
+                                        prevClose = closingPrices[pk];
+                                        break;
+                                    }
+                                }
+                                if (prevClose !== undefined) {
+                                    gapData[currentKey] = { type: 'change', val: opVal - prevClose };
+                                }
+                            }
+                        }
+                    }
+                });
+
+                const gapColAverages = {};
+                dtes.forEach(dte => {
+                    let sum = 0, count = 0;
+                    expiries.forEach(exp => {
+                        const data = gapData[`${exp}|${dte}`];
+                        if (data && data.type === 'change') {
+                            sum += data.val;
+                            count++;
+                        }
+                    });
+                    if (count > 0) gapColAverages[dte] = sum / count;
+                });
+
+                return {
+                    dtes, expiries, prices: averagedPrices, changes, columnAverages: colAverages,
+                    changeColAverages, gapData, gapColAverages
+                };
+            }, [matrixData, timeFilter]);
+
+            return (
+                <div className="flex flex-col h-full bg-[#f8fafc] overflow-hidden">
+                    <header className="p-6 bg-white border-b border-slate-100 flex-shrink-0">
+                        <div className="flex flex-wrap items-end gap-3">
+                            <TerminalSelect label="Symbol" value={symbol} placeholder="Choose Symbol"
+                                options={Object.keys(config || {}).sort((a, b) => {
+                                    const indices = ["NIFTY", "BANKNIFTY", "SENSEX"];
+                                    if (indices.includes(a) && !indices.includes(b)) return -1;
+                                    if (!indices.includes(a) && indices.includes(b)) return 1;
+                                    return a.localeCompare(b);
+                                }).map(s => ({
+                                    value: s, label: s, badge: ["NIFTY", "SENSEX", "BANKNIFTY"].includes(s) ? 'Index' : 'Stock'
+                                }))}
+                                onChange={val => setSymbol(val)}
+                            />
+
+                            <TerminalSelect label="Expiry Contract" value={strategy}
+                                placeholder="All Expiries" disabled={!symbol} options={[{
+                                    value: 'ALL', label: 'All Expiries', badge: 'Full'
+                                }]}
+                                onChange={val => setStrategy(val)}
+                            />
+
+                            <TerminalSelect label="Time Filter" value={timeFilter}
+                                placeholder="All Times" options={[{
+                                    value: '',
+                                    label: 'All Times', badge: 'Day'
+                                }, ...officialTimes.map(t => ({
+                                    value: t, label: t, badge: 'Snap'
+                                }))
+                                ]}
+                                onChange={val => setTimeFilter(val)}
+                            />
+
+                            <div className="flex-1"></div>
+
+                            <div className="flex items-center gap-4">
+                                <button onClick={fetchMatrix}
+                                    className="h-[46px] bg-blue-600 text-white font-black text-xs uppercase tracking-widest px-8 rounded-2xl hover:bg-blue-700 transition-all flex items-center gap-2 shadow-lg shadow-blue-500/20 active:scale-95">
+                                    <span>🔍</span> Display Data
+                                </button>
+
+                                {symbol && (
+                                    <button onClick={() => {
+                                        const mapping = { "NIFTY": { id: "26000", seg: 1 }, "BANKNIFTY": { id: "26001", seg: 1 }, "SENSEX": { id: "26065", seg: 1 }, "FINNIFTY": { id: "26037", seg: 1 }, "MIDCPNIFTY": { id: "26074", seg: 1 } };
+                                        const s = mapping[symbol] || { id: symbol, seg: 1 };
+                                        setSelectedChartItem({ id: s.id, name: symbol, segment: s.seg });
+                                    }}
+                                        className="h-[46px] w-[46px] bg-slate-900 text-white rounded-2xl hover:bg-black transition-all flex items-center justify-center shadow-lg active:scale-95" title="View Underlying Chart">
+                                        <span>📈</span>
+                                    </button>
+                                )}
+
+                                <button onClick={() => {
+                                    fetch('/straddle/start', { method: 'POST' })
+                                        .then(r => r.json())
+                                        .then(d => alert(d.message));
+                                }}
+                                    className="h-[46px] px-6 bg-emerald-500 text-white font-bold rounded-2xl shadow hover:bg-emerald-600 transition-colors flex items-center gap-2 uppercase text-xs tracking-widest">
+                                    <span>▶</span> Start Automation
+                                </button>
+
+                                <button onClick={() => {
+                                    fetch('/straddle/run_now', { method: 'POST' })
+                                        .then(r => r.json())
+                                        .then(d => alert(d.message));
+                                }}
+                                    className="h-[46px] px-6 bg-amber-500 text-white font-bold rounded-2xl shadow hover:bg-amber-600 transition-colors flex items-center gap-2 uppercase text-xs tracking-widest"
+                                >
+                                    <span>📸</span> Capture Now
+                                </button>
+                            </div>
+                        </div>
+                    </header>
+
+                    <div className="flex-1 overflow-auto p-6 space-y-8">
+                        {loading ? (
+                            <div className="flex flex-col items-center justify-center py-20">
+                                <div className="w-12 h-12 border-4 border-slate-100 border-t-blue-600 rounded-full animate-spin mb-4"></div>
+                                <span className="text-slate-400 font-bold uppercase tracking-widest text-xs">Processing Matrix...</span>
+                            </div>
+                        ) : pivot.expiries.length > 0 ? (
+                            <>
+                                <MatrixTable title="Straddle Prices" dtes={pivot.dtes} expiries={pivot.expiries} data={pivot.prices} averages={pivot.columnAverages} timeFilter={timeFilter} />
+                                <MatrixTable title="Straddle Decay (Price Change)" dtes={pivot.dtes} expiries={pivot.expiries} data={pivot.changes} averages={pivot.changeColAverages} timeFilter={timeFilter} isChangeTable={true} />
+                                <MatrixTable title="Price Difference from Yesterday's closing" dtes={pivot.dtes} expiries={pivot.expiries} data={pivot.gapData} averages={pivot.gapColAverages} isChangeTable={true} />
+                            </>
+                        ) : (
+                            <div className="flex flex-col items-center justify-center py-32 text-center">
+                                <div className="text-6xl mb-6 opacity-20">📊</div>
+                                <h3 className="text-2xl font-black text-slate-800 mb-2">Straddle Analytics</h3>
+                                <p className="text-slate-400 font-bold max-w-sm mx-auto">
+                                    Select an Instrument and click "Display Data" to view the volatility surface.
+                                </p>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            );
+        }
+
+        function MatrixTable({ title, dtes, expiries, data, averages, timeFilter, isChangeTable = false }) {
+            return (
+                <div className="bg-white rounded-[32px] border border-slate-100 shadow-xl overflow-hidden">
+                    <div className="p-4 border-b border-slate-100 flex items-center gap-2">
+                        <h3 className="text-lg font-black text-slate-900">{title}</h3>
+                        {timeFilter && <span className="text-[10px] bg-blue-50 text-blue-600 font-bold px-2 py-0.5 rounded uppercase">{timeFilter}</span>}
+                    </div>
+                    <div className="overflow-x-auto">
+                        <table className="w-full border-collapse">
+                            <thead>
+                                <tr className="bg-slate-50 border-b border-slate-100 text-center">
+                                    <th className="p-4 text-left font-black text-[10px] text-slate-400 uppercase tracking-widest sticky left-0 bg-slate-50 z-10 min-w-[140px] border-r border-slate-100">Expiry/DTE</th>
+                                    {dtes.map(dte => (
+                                        <th key={dte} className="p-4 font-black text-[10px] text-slate-400 uppercase tracking-widest min-w-[120px] border-r border-slate-50 text-center">{dte} DAYS LEFT</th>
+                                    ))}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {expiries.map(exp => (
+                                    <tr key={exp} className="hover:bg-blue-50/30 transition-colors border-b border-slate-50 group text-center">
+                                        <td className="p-4 font-black text-slate-700 text-sm whitespace-nowrap sticky left-0 bg-white group-hover:bg-blue-50/30 z-10 border-r border-slate-100 text-left">{exp}</td>
+                                        {dtes.map(dte => {
+                                            const valObj = data[`${exp}|${dte}`];
+                                            const val = (valObj && typeof valObj === 'object') ? valObj.val : valObj;
+                                            const type = (valObj && typeof valObj === 'object') ? valObj.type : 'base';
+
+                                            if (val === undefined) return <td key={dte} className="p-4 border-r border-slate-50 text-slate-200">--</td>;
+
+                                            if (isChangeTable && type === 'change') {
+                                                const isPos = val >= 0;
+                                                const color = isPos ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600';
+                                                return (
+                                                    <td key={dte} className="p-4 border-r border-slate-50">
+                                                        <span className={`${color} px-3 py-1.5 rounded-xl font-black text-xs tabular-nums`}>
+                                                            {val > 0 ? '+' : ''}{val.toFixed(2)}
+                                                        </span>
+                                                    </td>
+                                                );
+                                            }
+
+                                            return (
+                                                <td key={dte} className={`p-4 tabular-nums font-bold text-sm border-r border-slate-50 ${isChangeTable ? 'text-slate-400' : 'text-slate-900'}`}>
+                                                    {isChangeTable ? `₹${val.toFixed(2)}` : val.toFixed(2)}
+                                                </td>
+                                            );
+                                        })}
+                                    </tr>
+                                ))}
+                                <tr className="bg-slate-50 border-t-2 border-slate-200 text-center">
+                                    <td className="p-4 font-black text-[11px] uppercase tracking-widest text-slate-500 sticky left-0 bg-slate-50 z-10 border-r border-slate-100 italic text-left">Average</td>
+                                    {dtes.map(dte => {
+                                        const avg = averages[dte];
+                                        if (avg === undefined) return <td key={dte} className="p-4 border-r border-slate-50 text-slate-200">--</td>;
+                                        const isPos = avg >= 0;
+                                        return (
+                                            <td key={dte} className={`p-4 tabular-nums font-black text-sm border-r border-slate-50 ${isChangeTable ? (isPos ? 'text-emerald-600' : 'text-rose-600') : 'text-blue-600'}`}>
+                                                {isChangeTable && isPos ? '+' : ''}{avg.toFixed(2)}
+                                            </td>
+                                        );
+                                    })}
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            );
+        }
+
+
+        function PreMarketTab({ setSelectedChartItem }) {
+            const [subTab, setSubTab] = useState('Global Markets');
+            const [data, setData] = useState({
+                global_markets: null, oi_data: [], fii_dii: {},
+                sectoral_indices: [], corporate_events: {}, calendar: {}, server_date: ''
+            });
+            const [loading, setLoading] = useState(true);
+            const [selectedDate, setSelectedDate] = useState(new Date());
+            const [newsFilter, setNewsFilter] = useState('All');
+            const [selectedQuarter, setSelectedQuarter] = useState('current_quarter');
+            const [selectedMonth, setSelectedMonth] = useState('current_month');
+
+            useEffect(() => {
+                const fetchData = async () => {
+                    setLoading(true);
+                    try {
+                        // Format date to local YYYY-MM-DD
+                        const offset = selectedDate.getTimezoneOffset();
+                        const localDate = new Date(selectedDate.getTime() - (offset * 60 * 1000));
+                        const dateStr = localDate.toISOString().split('T')[0];
+
+                        const r = await fetch(`/premarket/history?date=${dateStr}`);
+                        const res = await r.json();
+
+                        if (res.error) {
+                            setData({
+                                global_markets: null, oi_data: [], fii_dii: {}, sectoral_indices: [],
+                                server_date: dateStr, isError: true
+                            });
+                        } else {
+                            setData({ ...res, isError: false });
+                        }
+                    } catch (e) {
+                        console.error("Fetch Data Failed:", e);
+                        setData(prev => ({ ...prev, isError: true }));
+                    }
+                    setLoading(false);
+                };
+                fetchData();
+            }, [selectedDate]);
+
+            return (
+                <div className="flex flex-col h-full bg-[#f8fafc]">
+                    <header className="p-6 bg-white border-b border-slate-100 flex-shrink-0">
+                        <div className="mb-6">
+                            <h2 className="text-2xl font-black text-slate-900 tracking-tight">Pre Market
+                            </h2>
+                            <p
+                                className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">
+                                Global Intelligence Dashboard</p>
+                        </div>
+
+                        <div className="flex justify-between items-center">
+                            <div className="flex gap-4">
+                                {['Global Markets', 'OI Data', 'FIIs & DIIs Data', 'Sectoral Indices', 'News', 'Economic Events', 'Corporate Events'].map(tab => (
+                                    <button key={tab} onClick={() => setSubTab(tab)}
+                                        className={`px-6 py-3 rounded-2xl font-bold text-sm transition-all ${subTab === tab ? 'bg-slate-900 text-white shadow-lg shadow-slate-900/20' : 'bg-slate-50 text-slate-400 hover:bg-slate-100'}`}
+                                    >
+                                        {tab}
+                                    </button>
+                                ))}
+                            </div>
+                            {subTab !== 'Corporate Events' && subTab !== 'Economic Events' && <InteractiveCalendar value={selectedDate} onChange={setSelectedDate} />}
+                        </div>
+                    </header>
+
+                    <div className="flex-1 overflow-auto p-8">
+                        {loading ? (
+                            <div className="flex items-center justify-center h-full">
+                                <div className="w-10 h-10 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin">
+                                </div>
+                            </div>
+                        ) : data.isError ? (
+                            <div
+                                className="flex flex-col items-center justify-center h-full text-center space-y-4">
+                                <div className="text-6xl">🗓️</div>
+                                <h3
+                                    className="text-2xl font-black text-slate-300 uppercase tracking-widest">
+                                    No Data for this Date</h3>
+                                <p className="text-slate-400 font-bold max-w-xs">Historical Pre-Market
+                                    intelligence is not available for the selected date.</p>
+                                <button onClick={() => setSelectedDate(new Date())}
+                                    className="px-6 py-2 bg-slate-900 text-white font-black text-xs
+                                                uppercase tracking-widest rounded-xl hover:bg-slate-800 transition-all"
+                                >
+                                    Return to Today
+                                </button>
+                            </div>
+                        ) : (
+                            <>
+                                {subTab === 'Global Markets' && (
+                                    <div className="space-y-10">
+                                        {data.global_markets &&
+                                            Object.entries(data.global_markets).map(([category, items]) => (
+                                                <div key={category}>
+                                                    <div className="flex items-center gap-4 mb-6">
+                                                        <h3 className="text-xl font-black text-slate-800">{category}
+                                                        </h3>
+                                                        <div className="h-[1px] flex-1 bg-slate-100"></div>
+                                                    </div>
+                                                    <div
+                                                        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                                                        {items.map((m, i) => {
+                                                            const isUp = m.change >= 0;
+                                                            return (
+                                                                <div key={i}
+                                                                    className="bg-white p-6 rounded-[32px] border border-slate-100 shadow-sm hover:shadow-md transition-all group">
+                                                                    <div className="flex justify-between items-start mb-4">
+                                                                        <div>
+                                                                            <div
+                                                                                className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 group-hover:text-blue-500 transition-colors">
+                                                                                {m.symbol}</div>
+                                                                            <div className="text-lg font-black text-slate-800 truncate pr-2"
+                                                                                title={m.name}>{m.name}</div>
+                                                                        </div>
+                                                                        <div className={`px-3 py-1 rounded-xl text-[10px]
+                                                                    font-black uppercase tracking-widest
+                                                                    ${m.status === 'Live'
+                                                                                ? 'bg-emerald-50 text-emerald-600'
+                                                                                : 'bg-slate-50 text-slate-400'}`}>
+                                                                            {m.status || 'Closed'}
+                                                                        </div>
+                                                                    </div>
+                                                                    <div className="flex items-baseline gap-3">
+                                                                        <div className={`text-2xl font-black tracking-tighter
+                                                                    ${isUp ? 'text-emerald-500' : 'text-rose-500'}`}>
+                                                                            {m.price.toLocaleString(undefined, {
+                                                                                minimumFractionDigits: 2, maximumFractionDigits: 2
+                                                                            })}
+                                                                        </div>
+                                                                    </div>
+                                                                    <div className={`text-xs font-bold mt-1 flex items-center
+                                                                gap-1 ${isUp ? 'text-emerald-600' : 'text-rose-600'}`}>
+                                                                        <span>{isUp ? '▲' : '▼'}</span>
+                                                                        <span>{Math.abs(m.change).toFixed(2)}</span>
+                                                                        <span
+                                                                            className="opacity-60">({Math.abs(m.p_change).toFixed(2)}%)</span>
+                                                                    </div>
+                                                                </div>
+                                                            )
+                                                        })}
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        {(!data.global_markets || Object.keys(data.global_markets).length === 0)
+                                            && (
+                                                <div className="text-slate-400 font-bold text-center py-20">No Global
+                                                    Market Data Available</div>
+                                            )}
+                                    </div>
+                                )}
+
+                                {subTab === 'OI Data' && (
+                                    <div
+                                        className="bg-white rounded-[40px] p-10 text-center border border-slate-100 shadow-sm">
+                                        <div className="text-5xl mb-6 grayscale opacity-20">📊</div>
+                                        <h3 className="text-xl font-black text-slate-900 mb-2">Option Interest
+                                            Data</h3>
+                                        <p className="text-slate-400 font-bold mb-8">Aggregated OI Analysis for
+                                            Major Indices</p>
+
+                                        <div className="max-w-4xl mx-auto space-y-12">
+                                            {(() => {
+                                                const grouped = {};
+                                                (data.oi_data || []).forEach(oi => {
+                                                    const baseSym = oi.symbol.split(' | ')[0];
+                                                    if (!grouped[baseSym]) grouped[baseSym] = [];
+                                                    grouped[baseSym].push(oi);
+                                                });
+
+                                                return Object.entries(grouped).map(([idx, items]) => (
+                                                    <div key={idx} className="space-y-4">
+                                                        <div className="flex items-center gap-3 mb-2">
+                                                            <div className="h-[2px] w-8 bg-blue-600 rounded-full"></div>
+                                                            <h4 className="text-sm font-black text-slate-400 uppercase tracking-[0.2em]">{idx} Analysis</h4>
+                                                        </div>
+                                                        <div className="grid gap-4">
+                                                            {items.map((oi, i) => (
+                                                                <div key={i}
+                                                                    className="bg-white rounded-[32px] p-8 border border-slate-100 grid grid-cols-5 gap-4 items-center hover:shadow-xl hover:shadow-slate-200/40 transition-all group relative overflow-hidden">
+                                                                    <div className="absolute top-0 left-0 w-1 h-full bg-blue-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                                                    <div className="text-left">
+                                                                        <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 group-hover:text-blue-500 transition-colors">
+                                                                            Index & Expiry
+                                                                        </div>
+                                                                        <div className="text-xl font-black text-slate-900 tracking-tighter uppercase">
+                                                                            {oi.symbol}
+                                                                        </div>
+                                                                        <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 bg-slate-50 rounded-xl border border-slate-100 text-[10px] font-black uppercase tracking-wider">
+                                                                            PCR: <span className={oi.pcr > 1 ? 'text-emerald-600' : 'text-rose-600'}>{oi.pcr}</span>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div className="text-center px-4 border-l border-slate-100">
+                                                                        <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Max Pain</div>
+                                                                        <div className="text-2xl font-black text-slate-900 tracking-tighter">{oi.max_pain || '0'}</div>
+                                                                    </div>
+
+                                                                    <div className="text-center px-4 border-l border-slate-100">
+                                                                        <div className="text-[10px] font-black text-emerald-600 uppercase tracking-widest mb-1">Resistance (CE)</div>
+                                                                        <div className="text-2xl font-black text-emerald-600 tracking-tighter">{oi.max_ce_strike || '0'}</div>
+                                                                        <div className="text-[10px] font-bold text-slate-400 mt-1 uppercase tracking-tighter">
+                                                                            Vol: {(oi.call_oi / 1000000).toFixed(2)}M
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div className="text-center px-4 border-l border-slate-100">
+                                                                        <div className="text-[10px] font-black text-rose-600 uppercase tracking-widest mb-1">Support (PE)</div>
+                                                                        <div className="text-2xl font-black text-rose-600 tracking-tighter">{oi.max_pe_strike || '0'}</div>
+                                                                        <div className="text-[10px] font-bold text-slate-400 mt-1 uppercase tracking-tighter">
+                                                                            Vol: {(oi.put_oi / 1000000).toFixed(2)}M
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div className="text-right">
+                                                                        <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Market Sentiment</div>
+                                                                        <div className="flex items-center justify-end gap-2">
+                                                                            <span className={`w-2 h-2 rounded-full ${oi.pcr > 1 ? 'bg-emerald-500' : 'bg-rose-500'} animate-pulse`}></span>
+                                                                            <span className={`text-[10px] font-black uppercase tracking-widest ${oi.pcr > 1 ? 'text-emerald-600' : 'text-rose-600'}`}>
+                                                                                {oi.pcr > 1.2 ? 'Strong Bullish' : (oi.pcr > 1 ? 'Bullish' : (oi.pcr > 0.8 ? 'Neutral' : 'Bearish'))}
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            ))}
+                                                        </div>
+                                                    </div>
+                                                ));
+                                            })()}
+                                        </div>
+                                    </div>
+                                )}
+
+                                {subTab === 'FIIs & DIIs Data' && (
+                                    <div
+                                        className="flex flex-col gap-8 bg-white rounded-[40px] p-10 border border-slate-100 shadow-sm max-w-4xl mx-auto w-full">
+                                        <div className="text-center">
+                                            <div
+                                                className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">
+                                                Daily Activity</div>
+                                            <h3 className="text-2xl font-black text-slate-900">FII / DII : Net
+                                                Buy/(Sell)</h3>
+                                            <p
+                                                className="text-xs font-bold text-slate-400 mt-2 flex items-center justify-center gap-2">
+                                                <span>🗓️ {data.fii_dii?.date}</span>
+                                                <span className="text-slate-300">|</span>
+                                                <span>(Rs. Crores)</span>
+                                            </p>
+                                        </div>
+
+                                        <div className="space-y-2 mt-8">
+                                            {[
+                                                { label: 'FII Cash Market', val: data.fii_dii?.fii_cash },
+                                                { label: 'DII Cash Market', val: data.fii_dii?.dii_cash },
+                                                { label: 'FII Index Futures', val: data.fii_dii?.fii_index_fut },
+                                                { label: 'FII Index Options', val: data.fii_dii?.fii_index_opt },
+                                                { label: 'FII Stock Futures', val: data.fii_dii?.fii_stock_fut },
+                                                { label: 'FII Stock Options', val: data.fii_dii?.fii_stock_opt },
+                                            ].map((row, i) => {
+                                                const val = row.val || 0;
+                                                const absVal = Math.abs(val);
+                                                // Calculate max value for scaling (min 5000 for visibility)
+                                                const maxVal = Math.max(5000,
+                                                    Math.abs(data.fii_dii?.fii_cash || 0),
+                                                    Math.abs(data.fii_dii?.dii_cash || 0),
+                                                    15000 // Upper bound buffer
+                                                );
+                                                const pct = Math.min((absVal / maxVal) * 100, 100);
+                                                const isPos = val >= 0;
+
+                                                return (
+                                                    <div key={i}
+                                                        className="flex items-center gap-4 text-sm h-12 hover:bg-slate-50 rounded-xl px-2 transition-colors">
+                                                        {/* Label */}
+                                                        <div className="w-48 text-right font-bold text-slate-600 text-xs uppercase tracking-wide truncate"
+                                                            title={row.label}>
+                                                            {row.label}
+                                                        </div>
+
+                                                        {/* Chart Area */}
+                                                        <div className="flex-1 flex items-center h-full relative">
+                                                            {/* Center Line */}
+                                                            <div
+                                                                className="absolute left-1/2 top-0 bottom-0 w-[1px] bg-slate-200 z-0">
+                                                            </div>
+
+                                                            {/* Bar (Left for Negative) */}
+                                                            <div className="flex-1 flex justify-end pr-0.5">
+                                                                {!isPos && (
+                                                                    <div className="h-4 bg-rose-500 rounded-l-md transition-all duration-1000 ease-out shadow-sm shadow-rose-200"
+                                                                        style={{ width: `${pct}%` }}></div>
+                                                                )}
+                                                            </div>
+
+                                                            {/* Bar (Right for Positive) */}
+                                                            <div className="flex-1 flex justify-start pl-0.5">
+                                                                {isPos && (
+                                                                    <div className="h-4 bg-emerald-500 rounded-r-md transition-all duration-1000 ease-out shadow-sm shadow-emerald-200"
+                                                                        style={{ width: `${pct}%` }}></div>
+                                                                )}
+                                                            </div>
+                                                        </div>
+
+                                                        {/* Value */}
+                                                        <div className={`w-32 font-black tabular-nums text-right ${isPos
+                                                            ? 'text-emerald-600' : 'text-rose-600'}`}>
+                                                            {val > 0 ? '+' : ''}{val.toLocaleString('en-IN', {
+                                                                minimumFractionDigits: 2
+                                                            })}
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+
+                                        {/* Dislcaimer */}
+                                        <div className="mt-8 pt-6 border-t border-slate-100 text-center">
+                                            <p
+                                                className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">
+                                                * Provisional Data from NSE
+                                            </p>
+                                        </div>
+                                    </div>
+                                )}
+                                {subTab === 'Sectoral Indices' && (
+                                    <div
+                                        className="bg-white rounded-[40px] p-10 border border-slate-100 shadow-sm max-w-6xl mx-auto w-full">
+                                        <div className="text-center mb-10">
+                                            <div
+                                                className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">
+                                                Market Breath</div>
+                                            <h3 className="text-2xl font-black text-slate-900">NSE Sectoral
+                                                Indices</h3>
+                                        </div>
+
+                                        <div className="overflow-hidden border border-slate-100 rounded-3xl">
+                                            <table className="w-full text-left border-collapse">
+                                                <thead>
+                                                    <tr className="bg-slate-50 border-b border-slate-100">
+                                                        <th
+                                                            className="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                                                            Index Name</th>
+                                                        <th
+                                                            className="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">
+                                                            Last Price</th>
+                                                        <th
+                                                            className="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">
+                                                            Change</th>
+                                                        <th
+                                                            className="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest text-center">
+                                                            % Change</th>
+                                                        <th
+                                                            className="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest text-center">
+                                                            P/E</th>
+                                                        <th
+                                                            className="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest text-center">
+                                                            P/B</th>
+                                                        <th
+                                                            className="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest text-center">
+                                                            Div %</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    {(data.sectoral_indices || []).map((sec, i) => {
+                                                        const isPos = sec.change >= 0;
+                                                        return (
+                                                            <tr key={i}
+                                                                className="border-b border-slate-50 last:border-0 hover:bg-slate-50/50 transition-colors group">
+                                                                <td className="px-6 py-4">
+                                                                    <div onClick={() => {
+                                                                        const tokenMap = { "NIFTY 50": "26000", "NIFTY BANK": "26001", "NIFTY FINANCIAL SERVICES": "26037", "NIFTY IT": "26002", "NIFTY AUTO": "26004", "NIFTY PHARMA": "26003", "NIFTY METAL": "26005", "NIFTY REALTY": "26006" };
+                                                                        const id = tokenMap[sec.name] || sec.name;
+                                                                        setSelectedChartItem({ id: id, name: sec.name, segment: 1 });
+                                                                    }}
+                                                                        className="text-xs font-black text-slate-900 group-hover:text-blue-600 transition-colors cursor-pointer flex items-center gap-2">
+                                                                        {sec.name.replace('NIFTY ', '')}
+                                                                        <span className="opacity-0 group-hover:opacity-100 transition-opacity">📈</span>
+                                                                    </div>
+                                                                </td>
+                                                                <td className="px-6 py-4 text-right">
+                                                                    <div
+                                                                        className="text-sm font-black text-slate-900 tabular-nums">
+                                                                        {sec.last ? sec.last.toLocaleString('en-IN', {
+                                                                            minimumFractionDigits: 2
+                                                                        }) : '0.00'}
+                                                                    </div>
+                                                                </td>
+                                                                <td className={`px-6 py-4 text-right font-bold text-xs
+                                                                    tabular-nums ${isPos ? 'text-emerald-500'
+                                                                        : 'text-rose-500'}`}>
+                                                                    {isPos ? '+' : ''}{sec.change ?
+                                                                        sec.change.toLocaleString('en-IN', {
+                                                                            minimumFractionDigits: 2
+                                                                        }) : '0.00'}
+                                                                </td>
+                                                                <td className="px-6 py-4 text-center">
+                                                                    <span className={`px-2 py-1 rounded-lg text-[10px]
+                                                                        font-black ${isPos
+                                                                            ? 'bg-emerald-100 text-emerald-600'
+                                                                            : 'bg-rose-100 text-rose-600'}`}>
+                                                                        {isPos ? '▲' : '▼'}
+                                                                        {Math.abs(sec.percent_change).toFixed(2)}%
+                                                                    </span>
+                                                                </td>
+                                                                <td
+                                                                    className="px-6 py-4 text-center text-xs font-black text-slate-600 tabular-nums">
+                                                                    {sec.pe || '-'}</td>
+                                                                <td
+                                                                    className="px-6 py-4 text-center text-xs font-black text-slate-600 tabular-nums">
+                                                                    {sec.pb || '-'}</td>
+                                                                <td
+                                                                    className="px-6 py-4 text-center text-xs font-black text-slate-600 tabular-nums">
+                                                                    {sec.div_yield || '-'}</td>
+                                                            </tr>
+                                                        );
+                                                    })}
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        <div className="mt-10 pt-6 border-t border-slate-100 text-center">
+                                            <p
+                                                className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">
+                                                * Daily Sectoral Performance Snapshot from NSE
+                                            </p>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {subTab === 'News' && (
+                                    <div className="space-y-8 max-w-6xl mx-auto w-full">
+                                        <div className="text-center mb-10">
+                                            <div
+                                                className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">
+                                                Market Pulse</div>
+                                            <h3 className="text-2xl font-black text-slate-900">Financial News &
+                                                Insights</h3>
+                                        </div>
+
+                                        <div className="flex justify-center flex-wrap gap-4 mb-10">
+                                            {['All', 'Indian', 'Global', 'Indian Markets', 'Global Markets'].map(region => (
+                                                <button key={region} onClick={() => setNewsFilter(region)}
+                                                    className={`px-6 py-2 rounded-full text-xs font-black uppercase tracking-widest transition-all ${newsFilter === region ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20' : 'bg-white text-slate-400 border border-slate-100 hover:bg-slate-50'}`}
+                                                >
+                                                    {region}
+                                                </button>
+                                            ))}
+                                        </div>
+
+                                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                            {(data.news || []).filter(n => newsFilter === 'All' || n.region ===
+                                                newsFilter).map((n, i) => (
+                                                    <a key={i} href={n.link} target="_blank" rel="noopener noreferrer"
+                                                        className="bg-white rounded-[40px] overflow-hidden border border-slate-100 shadow-sm hover:shadow-2xl hover:shadow-blue-500/10 transition-all group flex flex-col h-full active:scale-95">
+                                                        {n.thumbnail && (
+                                                            <div className="h-48 overflow-hidden relative">
+                                                                <img src={n.thumbnail} alt={n.title}
+                                                                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                                                    onError={(e) => e.target.style.display = 'none'}
+                                                                />
+                                                                <div
+                                                                    className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent">
+                                                                </div>
+                                                                <div
+                                                                    className="absolute bottom-4 left-6 flex items-center gap-2">
+                                                                    <span
+                                                                        className="px-2 py-1 bg-blue-500 text-white text-[10px] font-black rounded-lg uppercase tracking-widest">{n.type}</span>
+                                                                    <span
+                                                                        className="px-2 py-1 bg-white/20 backdrop-blur-md text-white text-[10px] font-black rounded-lg uppercase tracking-widest border border-white/30">{n.region}</span>
+                                                                </div>
+                                                            </div>
+                                                        )}
+                                                        <div className="p-8 flex flex-col flex-1">
+                                                            <div className="flex justify-between items-center mb-4">
+                                                                <span
+                                                                    className="text-[10px] font-black text-blue-500 uppercase tracking-widest">{n.source}</span>
+                                                                <span className="text-[10px] font-bold text-slate-400">
+                                                                    {new Date(n.time * 1000).toLocaleTimeString([], {
+                                                                        hour: '2-digit', minute: '2-digit'
+                                                                    })}
+                                                                </span>
+                                                            </div>
+                                                            <h4
+                                                                className="text-lg font-black text-slate-800 leading-tight mb-4 group-hover:text-blue-600 transition-colors line-clamp-3">
+                                                                {n.title}
+                                                            </h4>
+                                                            <div
+                                                                className="mt-auto pt-4 flex items-center gap-2 text-xs font-bold text-slate-400">
+                                                                <span>Read Full {n.region} Story</span>
+                                                                <span
+                                                                    className="group-hover:translate-x-1 transition-transform">→</span>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                ))}
+                                        </div>
+
+                                        {(!data.news || data.news.length === 0) && (
+                                            <div
+                                                className="flex flex-col items-center justify-center py-40 text-center">
+                                                <div className="text-6xl mb-6 grayscale opacity-10">📰</div>
+                                                <h3
+                                                    className="text-xl font-black text-slate-300 uppercase tracking-widest">
+                                                    No News Found</h3>
+                                                <p className="text-slate-400 font-bold">Try again later or check
+                                                    back during market hours.</p>
+                                            </div>
+                                        )}
+
+                                        <div className="mt-16 pt-8 border-t border-slate-100 text-center">
+                                            <p
+                                                className="text-[10px] text-slate-400 font-black uppercase tracking-widest flex items-center justify-center gap-2">
+                                                <span>⚡ Powered by Yahoo Finance</span>
+                                                <span className="w-1 h-1 rounded-full bg-slate-200"></span>
+                                                <span>Real-time Global Updates</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {subTab === 'Economic Events' && (
+                                    <div className="space-y-6">
+                                        <div className="text-center space-y-2 mb-10">
+                                            <h3 className="text-3xl font-black text-slate-900 tracking-tight">Economic Calendar</h3>
+                                            <p className="text-[10px] font-black text-red-600 uppercase tracking-[0.2em]">High Impact Market Movers • IST Timezone</p>
+                                        </div>
+
+                                        <div className="flex justify-center gap-6 mb-10">
+                                            {['current_month', 'next_month'].map((mKey) => {
+                                                const mData = data.calendar?.[mKey];
+                                                const isActive = selectedMonth === mKey;
+                                                return (
+                                                    <button
+                                                        key={mKey}
+                                                        onClick={() => setSelectedMonth(mKey)}
+                                                        className={`px-8 py-4 rounded-[32px] border-2 transition-all flex flex-col items-center min-w-[200px] ${isActive
+                                                            ? 'bg-red-600 border-red-600 text-white shadow-2xl shadow-red-900/40 -translate-y-1'
+                                                            : 'bg-white border-slate-100 text-slate-400 hover:border-slate-300 hover:text-slate-600'
+                                                            }`}
+                                                    >
+                                                        <span className={`text-[10px] font-black uppercase mb-1 ${isActive ? 'text-red-200' : 'text-slate-300'}`}>
+                                                            {mKey === 'current_month' ? 'Current Month' : 'Upcoming Month'}
+                                                        </span>
+                                                        <span className="text-lg font-black">{mData?.label || (mKey === 'current_month' ? 'Current' : 'Next')}</span>
+                                                    </button>
+                                                );
+                                            })}
+                                        </div>
+
+                                        {data.calendar?.[selectedMonth]?.events?.length > 0 ? (
+                                            <div className="bg-white rounded-[40px] border border-slate-100 shadow-sm overflow-hidden max-w-6xl mx-auto">
+                                                <table className="w-full text-left border-collapse">
+                                                    <thead>
+                                                        <tr className="border-b border-slate-100 bg-slate-50/50">
+                                                            <th className="p-6 text-[10px] font-black text-slate-400 uppercase tracking-widest">Date & Time (IST)</th>
+                                                            <th className="p-6 text-[10px] font-black text-slate-400 uppercase tracking-widest">Curr</th>
+                                                            <th className="p-6 text-[10px] font-black text-slate-400 uppercase tracking-widest w-1/3">Event</th>
+                                                            <th className="p-6 text-[10px] font-black text-slate-400 uppercase tracking-widest text-center">Impact</th>
+                                                            <th className="p-6 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">Actual</th>
+                                                            <th className="p-6 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">Fcst</th>
+                                                            <th className="p-6 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">Prev</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        {data.calendar[selectedMonth].events.map((ev, i, arr) => {
+                                                            const isNewDate = i === 0 || ev.date !== arr[i - 1].date;
+                                                            return (
+                                                                <React.Fragment key={i}>
+                                                                    {i > 0 && isNewDate && (
+                                                                        <tr className="bg-slate-100">
+                                                                            <td colSpan="7" className="h-[2px] p-0 bg-slate-200"></td>
+                                                                        </tr>
+                                                                    )}
+                                                                    <tr className="border-b border-slate-50 last:border-0 hover:bg-slate-50 transition-colors group">
+                                                                        <td className="p-6">
+                                                                            <div className="flex flex-col">
+                                                                                <span className="font-black text-slate-900 text-sm whitespace-nowrap">{ev.time}</span>
+                                                                                <span className="text-[10px] font-bold text-slate-400">{new Date(ev.date).toLocaleDateString('en-US', { day: '2-digit', month: 'short' })}</span>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td className="p-6 font-black text-slate-400 text-[10px] uppercase">
+                                                                            <span className="bg-slate-50 px-2 py-1 rounded-md border border-slate-100">{ev.currency}</span>
+                                                                        </td>
+                                                                        <td className="p-6 font-black text-slate-800 text-sm group-hover:text-red-600 transition-colors max-w-xs">{ev.event}</td>
+                                                                        <td className="p-6 text-center">
+                                                                            <div className="flex flex-col items-center gap-1">
+                                                                                <div className="w-6 h-6 rounded-lg bg-red-100 flex items-center justify-center">
+                                                                                    <div className="w-3 h-3 rounded-full bg-red-600 animate-pulse"></div>
+                                                                                </div>
+                                                                                <span className="text-[8px] font-black uppercase text-red-600 tracking-tighter">High</span>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td className="p-6 font-black text-slate-800 text-xs text-right tabular-nums">{ev.actual || '-'}</td>
+                                                                        <td className="p-6 font-bold text-slate-400 text-xs text-right tabular-nums">{ev.forecast || '-'}</td>
+                                                                        <td className="p-6 font-bold text-slate-400 text-xs text-right tabular-nums">{ev.previous || '-'}</td>
+                                                                    </tr>
+                                                                </React.Fragment>
+                                                            );
+                                                        })}
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        ) : (
+                                            <div className="flex flex-col items-center justify-center py-40 text-center bg-white rounded-[64px] border border-slate-50 border-dashed max-w-5xl mx-auto">
+                                                <div className="text-7xl mb-8 grayscale opacity-10">📅</div>
+                                                <h3 className="text-2xl font-black text-slate-200 uppercase tracking-widest">No Priority Events</h3>
+                                                <p className="text-slate-400 font-bold max-w-xs mt-4">No high-impact economic news scheduled for {selectedMonth === 'current_month' ? 'the current' : 'the next'} month.</p>
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
+
+                                {subTab === 'Corporate Events' && (
+                                    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                                        <div className="text-center space-y-2 mb-10">
+                                            <h3 className="text-3xl font-black text-slate-900 tracking-tight">Corporate Calendar</h3>
+                                            <p className="text-[10px] font-black text-blue-600 uppercase tracking-[0.2em]">Indian Market Pulse • Quarterly Insights</p>
+                                        </div>
+
+                                        {/* Quarter Selection Tabs */}
+                                        <div className="flex justify-center gap-6 mb-10">
+                                            {['current_quarter', 'next_quarter'].map((qKey) => {
+                                                const qData = data.corporate_events?.[qKey];
+                                                const isActive = selectedQuarter === qKey;
+                                                return (
+                                                    <button
+                                                        key={qKey}
+                                                        onClick={() => setSelectedQuarter(qKey)}
+                                                        className={`px-8 py-4 rounded-[32px] border-2 transition-all flex flex-col items-center min-w-[200px] ${isActive
+                                                            ? 'bg-slate-900 border-slate-900 text-white shadow-2xl shadow-slate-900/40 -translate-y-1'
+                                                            : 'bg-white border-slate-100 text-slate-400 hover:border-slate-300 hover:text-slate-600'
+                                                            }`}
+                                                    >
+                                                        <span className={`text-[10px] font-black uppercase mb-1 ${isActive ? 'text-slate-400' : 'text-slate-300'}`}>
+                                                            {qKey === 'current_quarter' ? 'Current Period' : 'Upcoming Period'}
+                                                        </span>
+                                                        <span className="text-lg font-black">{qData?.label || (qKey === 'current_quarter' ? 'Current Q' : 'Next Q')}</span>
+                                                    </button>
+                                                );
+                                            })}
+                                        </div>
+
+                                        {/* List View Container */}
+                                        <div className="max-w-5xl mx-auto w-full space-y-4">
+                                            {data.corporate_events?.[selectedQuarter]?.events?.length > 0 ? (
+                                                data.corporate_events[selectedQuarter].events.map((ev, i) => (
+                                                    <div key={i} className="bg-white p-6 rounded-[32px] border border-slate-100 shadow-sm hover:shadow-xl transition-all flex items-center gap-6 group cursor-default">
+                                                        {/* Date Indicator Block */}
+                                                        <div className="flex flex-col items-center min-w-[70px] border-r border-slate-50 pr-6">
+                                                            <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                                                                {new Date(ev.date).toLocaleDateString('en-US', { month: 'short' })}
+                                                            </span>
+                                                            <span className="text-2xl font-black text-slate-900 tracking-tighter">
+                                                                {new Date(ev.date).getDate()}
+                                                            </span>
+                                                            <span className="text-[8px] font-black text-slate-300 uppercase">
+                                                                {new Date(ev.date).getFullYear()}
+                                                            </span>
+                                                        </div>
+
+                                                        {/* Symbol & Type Info */}
+                                                        <div className="min-w-[120px]">
+                                                            <div className="flex flex-col gap-2">
+                                                                <h4 className="text-xl font-black text-slate-900 tracking-tight">
+                                                                    {ev.symbol}
+                                                                </h4>
+                                                                <div className="flex flex-col gap-1">
+                                                                    <span className={`w-fit px-2 py-0.5 rounded-lg text-[8px] font-black uppercase tracking-widest ${ev.type === 'Earnings' ? 'bg-amber-100 text-amber-600' :
+                                                                        ev.type === 'Dividend' ? 'bg-emerald-100 text-emerald-600' :
+                                                                            ev.type === 'Fundraising' ? 'bg-blue-100 text-blue-600' :
+                                                                                ev.type === 'Split' ? 'bg-purple-100 text-purple-600' :
+                                                                                    ev.type === 'Bonus' ? 'bg-indigo-100 text-indigo-600' :
+                                                                                        ev.type === 'Board Meet' ? 'bg-slate-100 text-slate-500' :
+                                                                                            'bg-slate-100 text-slate-400'
+                                                                        }`}>
+                                                                        {ev.type}
+                                                                    </span>
+                                                                    <span className={`text-[8px] font-black uppercase tracking-widest ${ev.impact === 'High' ? 'text-rose-500' : 'text-slate-400'}`}>
+                                                                        {ev.impact} Impact
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        {/* Details - Flexible Area */}
+                                                        <div className="flex-1 min-w-0">
+                                                            <p className="text-sm font-black text-slate-800 mb-1 group-hover:text-blue-600 transition-colors uppercase tracking-tight truncate">
+                                                                {ev.title}
+                                                            </p>
+                                                            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-tight line-clamp-2 leading-relaxed">
+                                                                {ev.details}
+                                                            </p>
+                                                        </div>
+
+                                                        {/* Action Visual */}
+                                                        <div className="pl-2">
+                                                            <div className="w-10 h-10 rounded-2xl bg-slate-50 flex items-center justify-center text-slate-300 group-hover:bg-slate-900 group-hover:text-white group-hover:shadow-lg group-hover:shadow-slate-200 transition-all duration-300">
+                                                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M9 5l7 7-7 7" />
+                                                                </svg>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                ))
+                                            ) : (
+                                                <div className="flex flex-col items-center justify-center py-40 text-center bg-white rounded-[64px] border border-slate-50 border-dashed">
+                                                    <div className="text-7xl mb-8 grayscale opacity-10">📅</div>
+                                                    <h3 className="text-2xl font-black text-slate-200 uppercase tracking-widest">No Events Found</h3>
+                                                    <p className="text-slate-400 font-bold max-w-xs mt-4">No major corporate activities are currently scheduled for the {selectedQuarter === 'current_quarter' ? 'current' : 'next'} quarter.</p>
+                                                </div>
+                                            )}
+                                        </div>
+                                    </div>
+                                )}
+                            </>
+                        )
+                        }
+                    </div >
+                </div >
+            );
+        }
+
+        function Sidebar({ activeTab, setActiveTab, onLogout }) {
+            const items = [
+                { id: 'profile', icon: '👤', label: 'Profile' },
+                { id: 'marketwatch', icon: '📊', label: 'Market Watch' },
+                { id: 'premarket', icon: '🌎', label: 'Pre Market' },
+                { id: 'optionchain', icon: '⛓️', label: 'Option Chain' },
+                { id: 'watchlist', icon: '⚡', label: 'Watchlist' },
+                { id: 'settings', icon: '⚙️', label: 'Settings' },
+            ];
+            return (
+                <div className="w-24 flex flex-col items-center py-8 gap-8">
+                    <div
+                        className="w-12 h-12 red-gradient rounded-2xl flex items-center justify-center text-white font-black text-xl shadow-lg shadow-red-500/20">
+                        R</div>
+                    <div className="flex-1 flex flex-col gap-4 w-full px-4">
+                        {items.map(item => (
+                            <button key={item.id} onClick={() => setActiveTab(item.id)}
+                                className={`w-full aspect-square rounded-2xl flex flex-col items-center
+                                            justify-center gap-1 transition-all duration-300 ${activeTab === item.id ?
+                                        'bg-slate-900 text-white shadow-xl shadow-slate-900/20 scale-105' :
+                                        'text-slate-400 hover:bg-white hover:text-slate-600'}`}
+                            >
+                                <span className="text-xl">{item.icon}</span>
+                            </button>
+                        ))}
+                    </div>
+                    <button onClick={onLogout}
+                        className="text-slate-300 hover:text-red-500 transition-colors p-4">
+                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
+                                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+            );
+        }
+
+        function TradingChart({ item, onClose, marketData }) {
+            const chartContainerRef = useRef(null);
+            const chartRef = useRef(null);
+            const seriesRef = useRef(null);
+            const volumeSeriesRef = useRef(null);
+            const ema9SeriesRef = useRef(null);
+            const ema21SeriesRef = useRef(null);
+            const currentBarRef = useRef(null);
+
+            const [isLoading, setIsLoading] = useState(true);
+            const [error, setError] = useState(null);
+            const [timeframe, setTimeframe] = useState('1');
+            const [legend, setLegend] = useState({ o: '-', h: '-', l: '-', c: '-', v: '-' });
+
+            useEffect(() => {
+                if (!chartContainerRef.current) return;
+                if (typeof LightweightCharts === 'undefined') {
+                    setError("TradingView library missing.");
+                    return;
+                }
+
+                const chart = LightweightCharts.createChart(chartContainerRef.current, {
+                    width: chartContainerRef.current.clientWidth,
+                    height: chartContainerRef.current.clientHeight,
+                    layout: {
+                        background: { color: '#0f172a' },
+                        textColor: '#94a3b8',
+                        fontFamily: "'Inter', sans-serif",
+                    },
+                    watermark: {
+                        visible: true,
+                        fontSize: 48,
+                        horzAlign: 'center',
+                        vertAlign: 'center',
+                        color: 'rgba(30, 41, 59, 0.5)',
+                        text: item.name,
+                    },
+                    grid: {
+                        vertLines: { color: 'rgba(30, 41, 59, 0.5)' },
+                        horzLines: { color: 'rgba(30, 41, 59, 0.5)' },
+                    },
+                    rightPriceScale: {
+                        borderColor: 'rgba(30, 41, 59, 1)',
+                        autoScale: true,
+                        alignLabels: true,
+                        borderVisible: false,
+                        scaleMargins: { top: 0.1, bottom: 0.25 },
+                    },
+                    timeScale: {
+                        borderColor: 'rgba(30, 41, 59, 1)',
+                        timeVisible: true,
+                        secondsVisible: false,
+                        rightOffset: 12,
+                        barSpacing: 10,
+                        fixLeftEdge: true,
+                        borderVisible: false,
+                    },
+                    crosshair: {
+                        mode: LightweightCharts.CrosshairMode.Normal,
+                        vertLine: {
+                            color: '#34d399',
+                            width: 1,
+                            style: 2, // Dashed
+                            labelBackgroundColor: '#10b981'
+                        },
+                        horzLine: {
+                            color: '#34d399',
+                            width: 1,
+                            style: 2, // Dashed
+                            labelBackgroundColor: '#10b981'
+                        },
+                    },
+                    handleScroll: true,
+                    handleScale: true,
+                });
+
+                const series = chart.addCandlestickSeries({
+                    upColor: '#10b981', downColor: '#ef4444',
+                    borderVisible: false,
+                    wickUpColor: '#10b981', wickDownColor: '#ef4444',
+                    priceLineColor: '#10b981',
+                    priceLineWidth: 1,
+                    priceFormat: { precision: 2, minMove: 0.05 },
+                });
+
+                const volumeSeries = chart.addHistogramSeries({
+                    color: '#26a69a',
+                    priceFormat: { type: 'volume' },
+                    priceScaleId: '',
+                });
+                volumeSeries.priceScale().applyOptions({
+                    scaleMargins: { top: 0.8, bottom: 0 },
+                });
+
+                const ema9 = chart.addLineSeries({ color: '#3b82f6', lineWidth: 1, title: 'EMA 9' });
+                const ema21 = chart.addLineSeries({ color: '#f59e0b', lineWidth: 1, title: 'EMA 21' });
+
+                chartRef.current = chart;
+                seriesRef.current = series;
+                volumeSeriesRef.current = volumeSeries;
+                ema9SeriesRef.current = ema9;
+                ema21SeriesRef.current = ema21;
+
+                chart.subscribeCrosshairMove(param => {
+                    if (param.time) {
+                        const data = param.seriesData.get(series);
+                        const vol = param.seriesData.get(volumeSeries);
+                        if (data) {
+                            setLegend({
+                                o: data.open.toFixed(2),
+                                h: data.high.toFixed(2),
+                                l: data.low.toFixed(2),
+                                c: data.close.toFixed(2),
+                                v: vol ? (vol.value / 1000).toFixed(1) + 'K' : '-'
+                            });
+                        }
+                    }
+                });
+
+                const calculateEMA = (data, period) => {
+                    if (!data || data.length < period) return [];
+                    const emas = [];
+                    let k = 2 / (period + 1);
+                    let ema = data[0].close;
+                    for (let i = 0; i < data.length; i++) {
+                        ema = (data[i].close - ema) * k + ema;
+                        emas.push({ time: data[i].time, value: ema });
+                    }
+                    return emas;
+                };
+
+                const fetchData = async () => {
+                    setIsLoading(true);
+                    try {
+                        const r = await fetch(`/ohlc?segment=${item.segment}&id=${item.id}&compression=${timeframe}`);
+                        const d = await r.json();
+                        if (d.type === 'success' && d.result) {
+                            const candles = [];
+                            const volume = [];
+                            const responseStr = d.result.dataReponse || "";
+                            const points = responseStr.includes('|') ? responseStr.split('|') : responseStr.trim().split('\n');
+
+                            if (responseStr) {
+                                points.forEach(p => {
+                                    const parts = p.split(',');
+                                    if (parts.length >= 5) {
+                                        const t = parseInt(parts[0]);
+                                        const o = parseFloat(parts[1]);
+                                        const h = parseFloat(parts[2]);
+                                        const l = parseFloat(parts[3]);
+                                        const c = parseFloat(parts[4]);
+                                        const v = parseFloat(parts[5] || 0);
+
+                                        if (!isNaN(t) && !isNaN(o)) {
+                                            const adjustedTime = t < 1500000000 ? t + 315532800 : t;
+                                            candles.push({ time: adjustedTime, open: o, high: h, low: l, close: c });
+                                            volume.push({ time: adjustedTime, value: v, color: c >= o ? 'rgba(16, 185, 129, 0.3)' : 'rgba(239, 68, 68, 0.3)' });
+                                        }
+                                    }
+                                });
+                            }
+
+                            if (candles.length > 0) {
+                                const sorted = candles.sort((a, b) => a.time - b.time);
+                                const sortedVol = volume.sort((a, b) => a.time - b.time);
+                                series.setData(sorted);
+                                volumeSeries.setData(sortedVol);
+                                ema9.setData(calculateEMA(sorted, 9));
+                                ema21.setData(calculateEMA(sorted, 21));
+                                chart.timeScale().fitContent();
+                            } else {
+                                const now = Math.floor(Date.now() / 1000);
+                                const barTime = Math.floor(now / (parseInt(timeframe) * 60)) * (parseInt(timeframe) * 60);
+                                const tick = marketData[item.id];
+                                const price = tick ? (tick.LastTradedPrice || tick.IndexValue || 0) : 0;
+                                if (price > 0) {
+                                    series.setData([{ time: barTime, open: price, high: price, low: price, close: price }]);
+                                }
+                            }
+                        }
+                    } catch (e) {
+                        console.error("Fetch Error:", e);
+                    } finally {
+                        setIsLoading(false);
+                    }
+                };
+
+                fetchData();
+
+                const observer = new ResizeObserver(entries => {
+                    if (entries.length > 0 && chartContainerRef.current) {
+                        chart.applyOptions({
+                            width: entries[0].contentRect.width,
+                            height: entries[0].contentRect.height
+                        });
+                    }
+                });
+                observer.observe(chartContainerRef.current);
+
+                return () => {
+                    observer.disconnect();
+                    chart.remove();
+                };
+            }, [item.id, timeframe]);
+
+            // Live Update Hook
+            useEffect(() => {
+                const tick = marketData[item.id];
+                if (tick && seriesRef.current && volumeSeriesRef.current && !isLoading) {
+                    const price = tick.LastTradedPrice || tick.IndexValue;
+                    const ltt = tick.LastTradedTime || Math.floor(Date.now() / 1000);
+                    const vol = tick.Volume || tick.TotalVolumeTraded || 0;
+
+                    if (price) {
+                        const adjustedTime = ltt < 1500000000 ? ltt + 315532800 : ltt;
+                        const barTime = Math.floor(adjustedTime / (parseInt(timeframe) * 60)) * (parseInt(timeframe) * 60);
+
+                        if (!currentBarRef.current || currentBarRef.current.time !== barTime) {
+                            // New Bar
+                            currentBarRef.current = {
+                                time: barTime,
+                                open: price, high: price, low: price, close: price,
+                                startVol: vol // Base volume for this bar
+                            };
+                        } else {
+                            // Update Current Bar
+                            currentBarRef.current.high = Math.max(currentBarRef.current.high, price);
+                            currentBarRef.current.low = Math.min(currentBarRef.current.low, price);
+                            currentBarRef.current.close = price;
+                        }
+
+                        seriesRef.current.update(currentBarRef.current);
+
+                        // Volume Update
+                        let barVol = 0;
+                        if (currentBarRef.current.startVol > 0) {
+                            barVol = Math.max(0, vol - currentBarRef.current.startVol);
+                        }
+                        volumeSeriesRef.current.update({
+                            time: barTime,
+                            value: barVol,
+                            color: currentBarRef.current.close >= currentBarRef.current.open ? 'rgba(16, 185, 129, 0.3)' : 'rgba(239, 68, 68, 0.3)'
+                        });
+                    }
+                }
+            }, [marketData[item.id], isLoading, timeframe]);
+
+            return (
+                <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-2xl z-[200] flex items-center justify-center p-0 md:p-8">
+                    <div className="bg-slate-900 w-full max-w-7xl h-full md:h-[90vh] md:rounded-[40px] shadow-2xl flex flex-col overflow-hidden border border-slate-800 animate-in zoom-in-95 duration-300">
+                        <div className="px-6 py-4 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                            <div className="flex items-center gap-6">
+                                <div>
+                                    <h3 className="text-xl font-black text-white tracking-tight flex items-center gap-2">
+                                        {item.name}
+                                        <span className="text-[10px] bg-blue-600 text-white px-2 py-0.5 rounded uppercase tracking-widest">{item.segment == 1 ? 'NSE' : 'NFO'}</span>
+                                    </h3>
+                                    <div className="flex gap-3 mt-1">
+                                        <span className="text-[10px] text-slate-500 font-bold uppercase tracking-tighter">O: <span className="text-slate-300">{legend.o}</span></span>
+                                        <span className="text-[10px] text-slate-500 font-bold uppercase tracking-tighter">H: <span className="text-emerald-400">{legend.h}</span></span>
+                                        <span className="text-[10px] text-slate-500 font-bold uppercase tracking-tighter">L: <span className="text-rose-400">{legend.l}</span></span>
+                                        <span className="text-[10px] text-slate-500 font-bold uppercase tracking-tighter">C: <span className="text-blue-400">{legend.c}</span></span>
+                                        <span className="text-[10px] text-slate-500 font-bold uppercase tracking-tighter">V: <span className="text-slate-300">{legend.v}</span></span>
+                                    </div>
+                                </div>
+
+                                <div className="flex bg-slate-950 p-1 rounded-xl border border-slate-800">
+                                    {['1', '5', '15', '60', '1440'].map(tf => (
+                                        <button key={tf} onClick={() => setTimeframe(tf)}
+                                            className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase transition-all ${timeframe === tf ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/40' : 'text-slate-500 hover:text-white hover:bg-slate-800'}`}>
+                                            {tf === '1440' ? '1D' : (tf === '60' ? '1H' : tf + 'm')}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <button onClick={onClose} className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-slate-700 hover:text-white transition-all">
+                                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M6 18L18 6M6 6l12 12" /></svg>
+                            </button>
+                        </div>
+
+                        <div className="flex-1 relative bg-[#0f172a]">
+                            {isLoading && (
+                                <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-900/60 z-10 backdrop-blur-sm">
+                                    <div className="w-10 h-10 border-2 border-slate-700 border-t-blue-500 rounded-full animate-spin mb-4"></div>
+                                    <p className="font-black text-blue-500 uppercase tracking-[0.3em] text-[8px] animate-pulse">Synchronizing Market Depth...</p>
+                                </div>
+                            )}
+                            {error && (
+                                <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-900 z-10 p-12 text-center">
+                                    <div className="text-5xl mb-6">🌩️</div>
+                                    <p className="font-black text-slate-300 uppercase tracking-widest text-sm mb-4">{error}</p>
+                                    <button onClick={() => window.location.reload()} className="px-8 py-3 bg-white text-black rounded-full font-black text-[10px] uppercase hover:bg-blue-500 hover:text-white transition-all">Reconnect Session</button>
+                                </div>
+                            )}
+                            <div ref={chartContainerRef} className="w-full h-full" />
+                        </div>
+
+                        <div className="px-6 py-3 bg-slate-950 border-t border-slate-800 flex justify-between items-center">
+                            <div className="flex gap-4">
+                                <div className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div><span className="text-[9px] font-bold uppercase text-slate-500 tracking-widest">XTS Flux Connected</span></div>
+                                <div className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-blue-500"></div><span className="text-[9px] font-bold uppercase text-slate-500 tracking-widest">EMA 9/21 Active</span></div>
+                            </div>
+                            <div className="text-[10px] font-black text-slate-600 tracking-widest uppercase">TradingView Engine v4.1</div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function WatchlistTab({ marketData, setSelectedChartItem }) {
+            const [watchlist, setWatchlist] = useState([]);
+            const [searchQuery, setSearchQuery] = useState('');
+            const [searchResults, setSearchResults] = useState([]);
+            const [isSearching, setIsSearching] = useState(false);
+            const [orderModal, setOrderModal] = useState(null);
+            // State removed locally as it's now in parent
+            const [globalData, setGlobalData] = useState(null);
+
+            useEffect(() => {
+                const fetchGlobal = async () => {
+                    try {
+                        const r = await fetch('/premarket/data?mode=live'); // Explicitly request FRESH data
+                        const d = await r.json();
+                        setGlobalData(d.global_markets);
+                    } catch (e) { console.error('Refusal to sync globals:', e); }
+                };
+                fetchGlobal();
+                const i = setInterval(fetchGlobal, 5000); // Poll every 5 seconds (backend returns cache)
+                return () => clearInterval(i);
+            }, []);
+
+            useEffect(() => {
+                const fetchWatchlist = async () => {
+                    const r = await fetch('/watchlist');
+                    const d = await r.json();
+                    if (d.status === 'success') {
+                        const items = d.result.map(i => ({
+                            id: i.exchange_instrument_id,
+                            name: i.description,
+                            segment: i.exchange_segment
+                        }));
+                        setWatchlist(items);
+                        items.forEach(item => {
+                            fetch('/subscribe', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    exchangeSegment: parseInt(item.segment),
+                                    exchangeInstrumentID: parseInt(item.id),
+                                    display_name: item.name
+                                })
+                            });
+                        });
+                    }
+                };
+                fetchWatchlist();
+            }, []);
+
+            useEffect(() => {
+                if (orderModal) {
+                    const tick = marketData[orderModal.id];
+                    if (tick) setOrderModal(prev => ({ ...prev, ...tick }));
+                }
+            }, [marketData, orderModal]);
+
+            return (
+                <div className="flex flex-col h-full bg-[#f8fafc]">
+                    <header
+                        className="p-6 flex items-center bg-white/50 backdrop-blur-sm sticky top-0 z-10 border-b border-slate-100">
+                        {/* LEFT: Title */}
+                        <h2 className="text-2xl font-black text-slate-800 tracking-tight w-64">Watchlist (v2.1)
+                        </h2>
+
+                        {/* CENTER: Search Bar */}
+                        <div className="flex-1 flex justify-center">
+                            <div className="relative w-[500px]">
+                                <input type="text" placeholder="Search Scrips..."
+                                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-3 pr-10 focus:ring-4 focus:ring-red-100 transition-all outline-none"
+                                    value={searchQuery} onChange={(e) => {
+                                        setSearchQuery(e.target.value);
+                                        if (e.target.value.length > 2) {
+                                            setIsSearching(true);
+                                            fetch(`/search?query=${e.target.value}`)
+                                                .then(r => r.json())
+                                                .then(d => setSearchResults(d.result || []));
+                                        } else setSearchResults([]);
+                                    }}
+                                />
+                                {searchResults.length > 0 && (
+                                    <div
+                                        className="absolute top-14 left-0 right-0 bg-white border border-slate-100 rounded-3xl shadow-2xl z-50 max-h-[500px] overflow-y-auto p-4">
+                                        {searchResults.map(res => {
+                                            const getBadge = (label) => {
+                                                if (label === 'FUT') return <span
+                                                    className="text-[10px] bg-blue-50 text-blue-600 font-black px-2 py-1 rounded-md border border-blue-100">FUT</span>;
+                                                if (label === 'OPT') return <span
+                                                    className="text-[10px] bg-purple-50 text-purple-600 font-black px-2 py-1 rounded-md border border-purple-100">OPT</span>;
+                                                if (label === 'SPOT') return <span
+                                                    className="text-[10px] bg-emerald-50 text-emerald-600 font-black px-2 py-1 rounded-md border border-emerald-100">SPOT</span>;
+                                                return null;
+                                            };
+                                            return (
+                                                <div key={res.ExchangeInstrumentID}
+                                                    className="p-4 hover:bg-slate-50 cursor-pointer rounded-2xl flex justify-between items-center group"
+                                                    onClick={() => {
+                                                        fetch('/subscribe', {
+                                                            method: 'POST',
+                                                            headers: { 'Content-Type': 'application/json' },
+                                                            body: JSON.stringify({
+                                                                exchangeSegment: res.ExchangeSegment,
+                                                                exchangeInstrumentID: res.ExchangeInstrumentID,
+                                                                display_name: res.display_name
+                                                            })
+                                                        });
+                                                        if (!watchlist.find(w => w.id == res.ExchangeInstrumentID)) {
+                                                            setWatchlist(prev => [...prev, {
+                                                                id: res.ExchangeInstrumentID,
+                                                                name: res.display_name, segment: res.ExchangeSegment
+                                                            }]);
+                                                        }
+                                                        setSearchQuery('');
+                                                        setSearchResults([]);
+                                                    }}>
+                                                    <div className="flex-1">
+                                                        <div className="font-bold text-slate-900">{res.display_name
+                                                            || res.Description}</div>
+                                                        <div
+                                                            className="text-[10px] text-slate-400 font-bold uppercase">
+                                                            {res.CompanyName}</div>
+                                                    </div>
+                                                    <div className="flex items-center gap-3">
+                                                        {getBadge(res.Label)}
+                                                        <button
+                                                            className="text-blue-600 font-bold text-xs opacity-0 group-hover:opacity-100 transition-opacity">+
+                                                            Add</button>
+                                                    </div>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+
+                        {/* RIGHT: Indices */}
+                        <div className="flex gap-4 w-64 justify-end">
+                            <IndexTickerCompact label="NIFTY 50" token="26000"
+                                marketData={marketData} onChart={setSelectedChartItem} />
+                            <IndexTickerCompact label="SENSEX" token="26065" marketData={marketData} onChart={setSelectedChartItem} />
+                        </div>
+                    </header>
+                    <div className="flex-1 p-6 grid grid-cols-12 gap-6 overflow-hidden">
+                        <div className="col-span-8 overflow-y-auto pr-2 space-y-4">
+                            {watchlist.length === 0 && <div
+                                className="text-center py-20 text-slate-400 italic">No scrips in your
+                                watchlist. Search and add scrips to see live prices.</div>}
+                            {watchlist.map(item => (
+                                <WatchlistItem key={item.id} item={item} tick={marketData[item.id] || {}}
+                                    onTrade={setOrderModal}
+                                    onChart={setSelectedChartItem}
+                                    onRemove={async (item) => {
+                                        if (confirm(`Remove ${item.name} from watchlist?`)) {
+                                            const r = await fetch('/watchlist/remove', {
+                                                method: 'POST',
+                                                headers: { 'Content-Type': 'application/json' },
+                                                body: JSON.stringify({
+                                                    exchangeSegment: item.segment,
+                                                    exchangeInstrumentID: item.id
+                                                })
+                                            });
+                                            if (r.ok) {
+                                                setWatchlist(prev => prev.filter(w => w.id !== item.id));
+                                            }
+                                        }
+                                    }}
+                                />
+                            ))}
+                        </div>
+                        <aside
+                            className="col-span-4 bg-white rounded-[40px] border border-slate-100 shadow-xl p-8 h-full overflow-y-auto">
+                            <h2 className="text-2xl font-black mb-6">Market Activity</h2>
+
+                            <div className="grid grid-cols-1 gap-4 mb-8">
+                                <IndexTicker label="NIFTY 50" token="26000" marketData={marketData} onChart={setSelectedChartItem} />
+                                <IndexTicker label="SENSEX" token="26065" marketData={marketData} onChart={setSelectedChartItem} />
+                            </div>
+
+                            {/* Global Markets Section */}
+                            <div className="space-y-6">
+                                {globalData && Object.entries(globalData).map(([category, items]) => (
+                                    <div key={category}>
+                                        <div className="flex items-center gap-2 mb-3">
+                                            <div className="h-1 flex-1 bg-slate-100 rounded-full"></div>
+                                            <h3
+                                                className="text-[10px] font-black text-slate-400 uppercase tracking-widest min-w-max">
+                                                {category}</h3>
+                                            <div className="h-1 flex-1 bg-slate-100 rounded-full"></div>
+                                        </div>
+                                        <div className="space-y-2">
+                                            {items.map((m, i) => (
+                                                <GlobalMarketItem key={i} m={m} marketData={marketData} />
+                                            ))}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </aside>
+                    </div>
+                    {orderModal && <OrderModal item={orderModal} onClose={() => setOrderModal(null)} />}
+                </div>
+            );
+        }
+
+        const WatchlistItem = React.memo(({ item, tick, onTrade, onRemove, onChart }) => {
+            const price = tick.LastTradedPrice || 0;
+            const close = tick.Close || price;
+            const isUp = price >= close;
+            const pct = close ? ((price - close) / close * 100) : 0;
+            // Native DOM Optimization: IDs attached. Internal state removed.
+            return (
+                <div id={`row-item-${item.id}`} className={`bg-white rounded-3xl p-6 border
+                                    border-slate-100 shadow-sm flex items-center justify-between hover:shadow-md
+                                    transition-all duration-300`}>
+                    <div className="flex-1">
+                        <div className="flex items-center gap-2 mb-1">
+                            <span
+                                className="text-[10px] bg-slate-100 text-slate-500 font-black px-2 py-0.5 rounded uppercase">{item.segment
+                                    == 1 ? 'Equity' : 'F&O'}</span>
+                            <span
+                                className="text-slate-400 text-[10px] font-black uppercase tracking-widest">{item.segment
+                                    == 1 ? 'NSE' : 'NFO'}</span>
+                        </div>
+                        <div
+                            className="text-xl font-black text-slate-800 tracking-tight flex items-center gap-2">
+                            {item.name}
+                            <span id={`pct-item-${item.id}`} className={`text-[10px] font-bold ${isUp
+                                ? 'text-emerald-500' : 'text-rose-500'} ${price > 0 ? '' : 'hidden'}`}>
+                                {isUp ? '▲' : '▼'} {Math.abs(pct).toFixed(2)}%
+                            </span>
+                        </div>
+                    </div>
+                    <div className="flex gap-12 items-center">
+                        <div className="text-right">
+                            <div
+                                className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">
+                                Market Price</div>
+                            <div id={`price-item-${item.id}`} className={`text-3xl font-black
+                                                tabular-nums transition-all duration-200 ${isUp ? 'text-emerald-500'
+                                    : 'text-rose-500'}`}>
+                                ₹{price > 0 ? price.toLocaleString('en-IN', {
+                                    minimumFractionDigits: 2
+                                }) : '0.00'}
+                            </div>
+                        </div>
+                        <div className="flex gap-4">
+                            <button onClick={() => { console.log("Chart button clicked for:", item); onChart(item); }}
+                                className="bg-slate-50 hover:bg-slate-100 text-slate-600 font-black p-4 rounded-2xl transition-all active:scale-95 border border-slate-100"
+                                title="Open Chart"
+                            >
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18" />
+                                </svg>
+                            </button>
+                            <button onClick={() => onTrade({ ...item, ...tick })}
+                                className="bg-slate-900 hover:bg-black text-white font-black text-xs
+                                                uppercase tracking-widest px-8 py-4 rounded-2xl transition-all
+                                                active:scale-95"
+                            >Trade</button>
+                            <button onClick={() => onRemove(item)}
+                                className="bg-slate-50 hover:bg-rose-100 text-rose-500 font-black
+                                                text-xs uppercase tracking-widest p-4 rounded-2xl transition-all
+                                                active:scale-95 border border-slate-100"
+                                title="Remove from watchlist"
+                            >
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
+                                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                                    </path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+        }, (prev, next) => prev.tick.LastTradedPrice === next.tick.LastTradedPrice &&
+            prev.item.id === next.item.id);
+
+        function GlobalMarketItem({ m, marketData }) {
+            const watchlistLiveTokens = {
+                'INDIA VIX': '26002',
+                'Bank Nifty': '26001',
+                'NIFTY 50': '26000',
+                'SENSEX': '26065'
+            };
+
+            const liveToken = watchlistLiveTokens[m.name];
+            const liveTick = liveToken ? marketData[liveToken] : null;
+
+            // Use live data if available, else fallback to yfinance data
+            const price = liveTick ? (liveTick.LastTradedPrice || liveTick.IndexValue || 0) : m.price;
+            const close = liveTick ? (liveTick.Close || price) : (m.price - m.change);
+            const change = liveTick ? (price - close) : m.change;
+            const p_change = liveTick ? (close ? (change / close * 100) : 0) : m.p_change;
+
+            const prevPriceRef = useRef(price);
+            const [flash, setFlash] = useState('');
+
+            useEffect(() => {
+                if (price !== prevPriceRef.current) {
+                    setFlash(price > prevPriceRef.current ? 'price-up' : 'price-down');
+                    prevPriceRef.current = price;
+                    const timer = setTimeout(() => setFlash(''), 1000);
+                    return () => clearTimeout(timer);
+                }
+            }, [price]);
+
+            const isUp = change >= 0;
+
+            return (
+                <div className="flex justify-between items-center py-2 px-1 hover:bg-slate-50 rounded-lg transition-colors group">
+                    <div>
+                        <div className="flex items-center gap-1.5">
+                            <div className="text-xs font-black text-slate-700 group-hover:text-blue-600 transition-colors">
+                                {m.name}</div>
+                            {liveToken && (
+                                <span className="flex h-1.5 w-1.5 relative">
+                                    <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${isUp ? 'bg-emerald-400' : 'bg-rose-400'} opacity-75`}></span>
+                                    <span className={`relative inline-flex rounded-full h-1.5 w-1.5 ${isUp ? 'bg-emerald-500' : 'bg-rose-500'}`}></span>
+                                </span>
+                            )}
+                        </div>
+                        <div className="text-[9px] font-bold text-slate-400">
+                            {liveToken ? `XTS:${liveToken}` : m.symbol}</div>
+                    </div>
+                    <div className="text-right">
+                        <div className={`text-sm font-black tabular-nums leading-none transition-all duration-300 ${flash || (isUp ? 'text-emerald-600' : 'text-rose-600')}`}>
+                            {price.toLocaleString(undefined, {
+                                minimumFractionDigits: 2, maximumFractionDigits: 2
+                            })}
+                        </div>
+                        <div className={`text-[9px] font-bold mt-0.5 ${isUp ? 'text-emerald-500' : 'text-rose-500'}`}>
+                            {isUp ? '+' : ''}{change.toFixed(2)} ({p_change.toFixed(2)}%)
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function IndexTicker({ label, token, marketData, onChart }) {
+            const data = marketData[token] || {};
+            const price = data.LastTradedPrice || 0;
+            const close = data.Close || price;
+            const change = price - close;
+            const pct = close ? (change / close) * 100 : 0;
+            const isUp = change >= 0;
+            return (
+                <div id={`card-sidebar-${token}`} onClick={() => onChart({ id: token, name: label, segment: 1 })} className={`p-6 border rounded-[30px] transition-all cursor-pointer hover:scale-[1.02] active:scale-95
+                                    shadow-sm ${isUp ? 'bg-emerald-50/40 border-emerald-100'
+                        : 'bg-rose-50/40 border-rose-100'}`}>
+                    <div className="flex justify-between items-center mb-4">
+                        <span
+                            className="text-xs font-black text-slate-500 uppercase tracking-[0.2em]">{label}</span>
+                        <div
+                            className="flex items-center gap-1.5 bg-white/50 px-2 py-1 rounded-full border border-slate-100">
+                            <span className="relative flex h-1.5 w-1.5">
+                                <span className={`animate-ping absolute inline-flex h-full w-full
+                                                    rounded-full ${isUp ? 'bg-emerald-400' : 'bg-rose-400'}
+                                                    opacity-75`}></span>
+                                <span className={`relative inline-flex rounded-full h-1.5 w-1.5 ${isUp
+                                    ? 'bg-emerald-500' : 'bg-rose-500'}`}></span>
+                            </span>
+                            <span
+                                className="text-[9px] font-black text-slate-400 uppercase tracking-widest">LIVE</span>
+                        </div>
+                    </div>
+                    <div className="space-y-1">
+                        <div id={`price-sidebar-${token}`} className={`text-4xl font-black
+                                            tracking-tighter tabular-nums ${isUp ? 'text-emerald-600' : 'text-rose-600'
+                            }`}>
+                            {price > 0 ? price.toLocaleString('en-IN', { minimumFractionDigits: 2 }) :
+                                'Loading...'}
+                        </div>
+                        <div id={`pct-sidebar-${token}`} className={`text-sm font-black ${isUp
+                            ? 'text-emerald-500' : 'text-rose-500'}`}>
+                            {price > 0 ? `${isUp ? '▲' : '▼'} ${Math.abs(change).toFixed(2)}
+                                            (${Math.abs(pct).toFixed(2)}%)` : ''}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function IndexTickerCompact({ label, token, marketData, onChart }) {
+            const data = marketData[token] || {};
+            const price = data.LastTradedPrice || 0;
+            const close = data.Close || price;
+            const change = price - close;
+            const pct = close ? (change / close) * 100 : 0;
+            const isUp = price > 0 ? (price >= close) : true;
+            // Native DOM Optimization
+            return (
+                <div id={`card-compact-${token}`} onClick={() => onChart({ id: token, name: label, segment: 1 })} className={`flex flex-col px-4 py-1.5 rounded-2xl border cursor-pointer hover:bg-white transition-all min-w-[140px] ${price > 0 ? (isUp ? 'bg-emerald-50/50 border-emerald-100' : 'bg-rose-50/50 border-rose-100') : 'bg-slate-50 border-slate-200'}`}>
+                    <div className="flex items-center gap-2">
+                        <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none">{label}</span>
+                        {price > 0 && (
+                            <span id={`pct-compact-${token}`} className={`text-[10px] font-bold ${isUp ? 'text-emerald-600' : 'text-rose-600'}`}>
+                                {isUp ? '▲' : '▼'} {pct.toFixed(2)}%
+                            </span>
+                        )}
+                    </div>
+                    <div id={`price-compact-${token}`} className={`text-lg font-black tracking-tighter tabular-nums leading-none mt-0.5 ${price > 0 ? (isUp ? 'text-emerald-600' : 'text-rose-600') : 'text-slate-300 animate-pulse'}`}>
+                        {price > 0 ? price.toLocaleString('en-IN', { minimumFractionDigits: 2 }) : 'Loading...'}
+                    </div>
+                </div>
+            );
+        }
+
+        function PlaceholderTab({ title, icon }) {
+            return (
+                <div className="flex-1 flex flex-col items-center justify-center p-10 text-center">
+                    <div className="text-6xl mb-6 grayscale opacity-20">{icon}</div>
+                    <h2 className="text-3xl font-black text-slate-900 tracking-tight mb-2">{title}</h2>
+                    <p className="text-slate-400 font-bold max-w-md">This module is correctly
+                        initialized. Content will be implemented in the next phase of development.</p>
+                </div>
+            );
+        }
+
+        function LoginView({ onLoginSuccess }) {
+            const [user, setUser] = useState('');
+            const [pass, setPass] = useState('');
+            const [error, setError] = useState('');
+            return (
+                <div className="min-h-screen flex items-center justify-center p-6 bg-[#fcfcfc]" style={{
+                    backgroundImage: 'radial-gradient(circle at 2px 2px, #f1f1f1 1px, transparent 0)',
+                    backgroundSize: '24px 24px'
+                }}>
+                    <div
+                        className="w-full max-w-md bg-white border border-red-50 rounded-[48px] p-12 shadow-2xl">
+                        <div className="flex flex-col items-center mb-10">
+                            <div
+                                className="w-20 h-20 red-gradient rounded-[32px] flex items-center justify-center text-white font-black text-4xl shadow-2xl shadow-red-500/30 mb-6 transition-transform hover:scale-105">
+                                R</div>
+                            <h1
+                                className="text-4xl font-black text-slate-900 tracking-tighter uppercase">
+                                RCG TERMINAL</h1>
+                            <p
+                                className="text-slate-400 font-bold uppercase tracking-widest text-[10px] mt-4">
+                                Cloud-Powered Trading Desk</p>
+                        </div>
+                        {error && <div
+                            className="p-4 bg-red-50 border border-red-100 text-red-600 rounded-2xl text-sm font-bold mb-8 text-center">
+                            {error}</div>}
+                        <div className="space-y-6">
+                            <div>
+                                <label
+                                    className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-4 mb-2 block">Identity</label>
+                                <input type="text" value={user} onChange={e => setUser(e.target.value)}
+                                    className="w-full bg-slate-50 border border-slate-200 rounded-3xl px-6
+                                                py-4 outline-none focus:ring-4 focus:ring-red-100 transition-all
+                                                font-bold" placeholder="Username" />
+                            </div>
+                            <div>
+                                <label
+                                    className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-4 mb-2 block">Key</label>
+                                <input type="password" value={pass} onChange={e =>
+                                    setPass(e.target.value)} className="w-full bg-slate-50 border
+                                                border-slate-200 rounded-3xl px-6 py-4 outline-none focus:ring-4
+                                                focus:ring-red-100 transition-all font-bold" placeholder="••••••••" />
+                            </div>
+                            <button onClick={async () => {
+                                const r = await fetch('/login', {
+                                    method: 'POST', headers: {
+                                        'Content-Type': 'application/json'
+                                    }, body: JSON.stringify({
+                                        username:
+                                            user, password: pass
+                                    })
+                                });
+                                if (r.ok) {
+                                    const s = await (await fetch('/check_sync')).json();
+                                    onLoginSuccess(user, s.needed);
+                                } else setError('Authentication Failed');
+                            }} className="w-full red-gradient text-white font-black py-5 rounded-3xl
+                                                shadow-xl shadow-red-600/30 transition-all hover:scale-[1.02]
+                                                active:scale-[0.98]">ACCESS TERMINAL</button>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function SyncView({ progress }) {
+            return (
+                <div className="min-h-screen flex items-center justify-center p-6 bg-slate-900">
+                    <div className="w-full max-w-lg bg-white rounded-[64px] p-16 shadow-2xl">
+                        <div className="flex items-center gap-6 mb-12">
+                            <div
+                                className="w-20 h-20 bg-red-50 rounded-[32px] flex items-center justify-center text-red-600">
+                                <svg className="w-10 h-10 animate-spin" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
+                                        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h1 className="text-3xl font-black text-slate-900 tracking-tighter">DATA
+                                    SYNC</h1>
+                                <p className="text-slate-400 font-bold text-sm tracking-tight">
+                                    {progress.message}</p>
+                            </div>
+                        </div>
+                        <div className="space-y-6">
+                            {['NSECM', 'NSEFO', 'BSECM', 'BSEFO'].map(seg => {
+                                const s = progress.segments[seg] || { step: 'waiting', percent: 0 };
+                                return (
+                                    <div key={seg} className={`transition-all duration-500 ${s.step === 'waiting'
+                                        ? 'opacity-20 translate-x-4' : 'opacity-100'}`}>
+                                        <div className="flex justify-between mb-2">
+                                            <span
+                                                className="text-[10px] font-black text-slate-900 tracking-widest">{seg}</span>
+                                            <span
+                                                className="text-[10px] font-black text-red-600 tracking-widest uppercase">{s.step}</span>
+                                        </div>
+                                        <div
+                                            className="h-4 w-full bg-slate-100 rounded-full overflow-hidden border border-slate-50">
+                                            <div className="h-full red-gradient transition-all duration-500"
+                                                style={{ width: `${s.percent}%` }}></div>
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                        <div className="mt-16 flex items-baseline gap-2">
+                            <span
+                                className="text-7xl font-black text-slate-900 tracking-tighter">{progress.percent}%</span>
+                            <span
+                                className="text-slate-300 font-black text-lg uppercase tracking-widest">Complete</span>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function OrderModal({ item, onClose }) {
+            return (
+                <div
+                    className="fixed inset-0 bg-slate-900/40 backdrop-blur-md flex items-center justify-center p-6 z-[100]">
+                    <div
+                        className="bg-white w-full max-w-md rounded-[48px] p-12 shadow-2xl transition-all scale-100">
+                        <div className="text-center mb-10">
+                            <div
+                                className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-4">
+                                Execute Order</div>
+                            <h2 className="text-3xl font-black text-slate-900 tracking-tighter">
+                                {item.name}</h2>
+                        </div>
+                        <div className="space-y-6 mb-10">
+                            <div className="flex justify-between text-lg font-bold">
+                                <span className="text-slate-400">Current Price</span>
+                                <span>₹{item.LastTradedPrice?.toFixed(2)}</span>
+                            </div>
+                            <div className="grid grid-cols-2 gap-4">
+                                <button
+                                    className="py-5 rounded-3xl bg-blue-50 text-blue-600 font-black border-2 border-blue-100 transition-all hover:bg-blue-100">BUY</button>
+                                <button
+                                    className="py-5 rounded-3xl bg-red-50 text-red-600 font-black border-2 border-red-100 transition-all hover:bg-red-100">SELL</button>
+                            </div>
+                        </div>
+                        <button onClick={onClose}
+                            className="w-full py-5 rounded-3xl bg-slate-100 text-slate-500 font-black tracking-widest text-xs">CANCEL</button>
+                    </div>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(
+            <App />);
+    </script>
+</body>
+
+</html>

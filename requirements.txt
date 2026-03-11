@@ -1,0 +1,7 @@
+xts-api-client
+python-dotenv
+pandas
+flask
+flask-socketio
+supabase
+yfinance

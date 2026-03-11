@@ -1,0 +1,1753 @@
+[PreMarket] Dependencies Injected: XTS & DB.
+[PreMarket] Cache seeded from Supabase history.
+[PreMarket] Capturing Static Snapshot (Global + OI + FII + Sectoral)...
+[Server] Logging in to XTS...
+XTS Interactive Login: ITC3171
+[PreMarket] NSE Session Cookies Initialized.
+XTS Market Data Login: Success
+[Prices] Batch Emitter Thread Started (50ms interval)
+[Server] Index Polling Started (Nifty:26000, BankNifty:59175, Sensex:26065)
+[Server] Watchlist Polling Thread Started.
+[Server] Starting Straddle Manager...
+[StraddleManager] Scheduler started.
+[Server] Starting Flask-SocketIO server on port 5001...
+[Server] Initializing XTS WebSocket...
+Werkzeug appears to be used in a production deployment. Consider switching to a production web server instead.
+[XTS] Connecting to Socket: /apibinarymarketdata/socket.io
+[XTS] Connecting to Socket Path: /apibinarymarketdata/socket.io
+ * Serving Flask app 'server'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://193.168.20.13:5001
+Press CTRL+C to quit
+[XTS Socket] Connected to Market Data Server!
+[15:31:14] Triggering Non-Blocking Snapshot Refresh...
+127.0.0.1 - - [24/Feb/2026 15:31:14] "GET /premarket/data?mode=live HTTP/1.1" 200 -
+[StraddleManager] Loaded expiry matrix for today (2026-02-24).
+[XTS] Subscription 1501 Result: {'type': 'success', 'code': 's-session-0001', 'description': 'Instrument subscribed successfully!', 'result': {'Remaining_Subscription_Count': 44}}
+[XTS Socket] Sending Index-specific subscription (1505) for 4 instruments...
+[XTS] Subscription 1505 Result: {'type': 'success', 'code': 's-session-0001', 'description': 'Instrument subscribed successfully!', 'result': {'mdp': 1505, 'instrumentList': [{'exchangeSegment': 1, 'exchangeInstrumentID': 26000}, {'exchangeSegment': 11, 'exchangeInstrumentID': 26065}, {'exchangeSegment': 1, 'exchangeInstrumentID': 26001}, {'exchangeSegment': 1, 'exchangeInstrumentID': 26002}]}}
+[XTS] Socket connected, entering wait loop...
+127.0.0.1 - - [24/Feb/2026 15:31:17] "GET /premarket/data?mode=live HTTP/1.1" 200 -
+[XTS] Successfully fetched 60 OI quotes for NIFTY
+C:\Users\RCG\Desktop\Terminal backup till news\premarket.py:657: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
+  item = str(row[0]).upper().strip() if not pd.isna(row[0]) else ""
+C:\Users\RCG\Desktop\Terminal backup till news\premarket.py:661: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
+  idx_fut = float(row[2]) - float(row[4])
+C:\Users\RCG\Desktop\Terminal backup till news\premarket.py:663: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
+  idx_opt = float(row[2]) - float(row[4])
+C:\Users\RCG\Desktop\Terminal backup till news\premarket.py:665: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
+  stk_fut = float(row[2]) - float(row[4])
+C:\Users\RCG\Desktop\Terminal backup till news\premarket.py:667: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
+  stk_opt = float(row[2]) - float(row[4])
+127.0.0.1 - - [24/Feb/2026 15:31:23] "GET /premarket/data?mode=live HTTP/1.1" 200 -
+[FII] Successfully imported Derivatives in CRORES for 23-Feb-2026
+[Heartbeat] Ticks: 60 (WS:0, Poll:60) | N:25424.65 | BN:61047.3 | VIX:14.0 | S:82225.92
+[XTS] Successfully fetched 186 OI quotes for NIFTY
+[XTS] Successfully fetched 196 OI quotes for NIFTY
+127.0.0.1 - - [24/Feb/2026 15:31:27] "GET /premarket/data?mode=live HTTP/1.1" 200 -
+[XTS] Successfully fetched 162 OI quotes for NIFTY
+[XTS] Successfully fetched 186 OI quotes for NIFTY
+[Heartbeat] Ticks: 120 (WS:0, Poll:120) | N:25424.65 | BN:61047.3 | VIX:14.0 | S:82225.92
+[XTS] Successfully fetched 162 OI quotes for NIFTY
+127.0.0.1 - - [24/Feb/2026 15:31:33] "GET /premarket/data?mode=live HTTP/1.1" 200 -
+[XTS] Successfully fetched 162 OI quotes for NIFTY
+127.0.0.1 - - [24/Feb/2026 15:31:37] "GET /premarket/data?mode=live HTTP/1.1" 200 -
+[XTS] Successfully fetched 223 OI quotes for SENSEX
+[XTS] Successfully fetched 162 OI quotes for NIFTY
+[Heartbeat] Ticks: 180 (WS:0, Poll:180) | N:25424.65 | BN:61047.3 | VIX:14.0 | S:82225.92
+127.0.0.1 - - [24/Feb/2026 15:31:43] "GET /premarket/data?mode=live HTTP/1.1" 200 -
+[XTS] Successfully fetched 127 OI quotes for SENSEX
+[XTS] Successfully fetched 223 OI quotes for SENSEX
+127.0.0.1 - - [24/Feb/2026 15:31:47] "GET /premarket/data?mode=live HTTP/1.1" 200 -
+[Heartbeat] Ticks: 240 (WS:0, Poll:240) | N:25424.65 | BN:61047.3 | VIX:14.0 | S:82225.92
+[XTS] Successfully fetched 43 OI quotes for SENSEX
+[XTS] Successfully fetched 127 OI quotes for SENSEX
+127.0.0.1 - - [24/Feb/2026 15:31:53] "GET /premarket/data?mode=live HTTP/1.1" 200 -
+[XTS] Successfully fetched 9 OI quotes for SENSEX
+[XTS] Successfully fetched 43 OI quotes for SENSEX
+127.0.0.1 - - [24/Feb/2026 15:31:56] "GET / HTTP/1.1" 200 -
+[Heartbeat] Ticks: 300 (WS:0, Poll:300) | N:25424.65 | BN:61047.3 | VIX:14.0 | S:82225.92
+[XTS] Successfully fetched 4 OI quotes for BANKNIFTY
+[SocketIO] Client connected. Total ticks so far: 314
+[XTS] Successfully fetched 9 OI quotes for SENSEX
+[XTS] Successfully fetched 10 OI quotes for BANKNIFTY
+[Heartbeat] Ticks: 360 (WS:0, Poll:360) | N:25424.65 | BN:61047.3 | VIX:14.0 | S:82225.92
+[XTS] Successfully fetched 4 OI quotes for BANKNIFTY
+[XTS] Successfully fetched 4 OI quotes for BANKNIFTY
+[XTS] Successfully fetched 26 OI quotes for BANKNIFTY
+[XTS] Successfully fetched 10 OI quotes for BANKNIFTY
+[XTS] Successfully fetched 48 OI quotes for FINNIFTY
+[XTS] Successfully fetched 4 OI quotes for BANKNIFTY
+[Heartbeat] Ticks: 420 (WS:0, Poll:420) | N:25424.65 | BN:61047.3 | VIX:14.0 | S:82225.92
+[XTS] Successfully fetched 26 OI quotes for BANKNIFTY
+[XTS] Successfully fetched 112 OI quotes for FINNIFTY
+[XTS] Successfully fetched 48 OI quotes for FINNIFTY
+[Heartbeat] Ticks: 460 (WS:0, Poll:460) | N:25424.65 | BN:61047.3 | VIX:14.0 | S:82225.92
+packet queue is empty, aborting
+[XTS] Successfully fetched 50 OI quotes for MIDCPNIFTY
+[XTS] Successfully fetched 112 OI quotes for FINNIFTY
+[XTS] Successfully fetched 50 OI quotes for MIDCPNIFTY
+[XTS] Successfully fetched 50 OI quotes for MIDCPNIFTY
+C:\Users\RCG\Desktop\Terminal backup till news\premarket.py:657: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
+  item = str(row[0]).upper().strip() if not pd.isna(row[0]) else ""
+C:\Users\RCG\Desktop\Terminal backup till news\premarket.py:661: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
+  idx_fut = float(row[2]) - float(row[4])
+C:\Users\RCG\Desktop\Terminal backup till news\premarket.py:663: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
+  idx_opt = float(row[2]) - float(row[4])
+C:\Users\RCG\Desktop\Terminal backup till news\premarket.py:665: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
+  stk_fut = float(row[2]) - float(row[4])
+C:\Users\RCG\Desktop\Terminal backup till news\premarket.py:667: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
+  stk_opt = float(row[2]) - float(row[4])
+[FII] Successfully imported Derivatives in CRORES for 23-Feb-2026
+[XTS] Successfully fetched 50 OI quotes for MIDCPNIFTY
+[Heartbeat] Ticks: 560 (WS:0, Poll:560) | N:25424.65 | BN:61047.3 | VIX:14.0 | S:82225.92
+[XTS Socket] Disconnected
+[XTS Socket Error] fixed_connect() got multiple values for argument 'headers'
+[XTS] Socket thread exiting.
+[PreMarket] Fetching Quarterly Corporate Events (Yahoo Finance)...
+[PreMarket] Fetching NSE Corporate Events Fallback...
+[PreMarket] Fetching Quarterly Corporate Events (Yahoo Finance)...
+[PreMarket] Fetching NSE Corporate Events Fallback...
+[PreMarket] NSE Fallback found 23 potential events.
+[Heartbeat] Ticks: 620 (WS:0, Poll:620) | N:25424.65 | BN:61047.3 | VIX:14.0 | S:82225.92
+[PreMarket] NSE Fallback found 23 potential events.
+[PreMarket] Dynamic Ticker Loader: Found 1000 Indian Equity stocks.
+[PreMarket] Starting Priority Scan for Nifty 50...
+[PreMarket] Dynamic Ticker Loader: Found 1000 Indian Equity stocks.
+[PreMarket] Starting Priority Scan for Nifty 50...
+[PreMarket] Found Yahoo events for ADANIPORTS
+[PreMarket] Found Yahoo events for ADANIPORTS
+[PreMarket] Found Yahoo events for ADANIENT
+[PreMarket] Found Yahoo events for ADANIENT
+[PreMarket] Found Yahoo events for ASIANPAINT
+[PreMarket] Found Yahoo events for AXISBANK
+[PreMarket] Found Yahoo events for ASIANPAINT
+[PreMarket] Found Yahoo events for BAJAJ-AUTO
+[PreMarket] Found Yahoo events for AXISBANK
+[PreMarket] Found Yahoo events for BAJAJ-AUTO
+[PreMarket] Found Yahoo events for BAJFINANCE
+[PreMarket] Found Yahoo events for BAJFINANCE
+[PreMarket] Found Yahoo events for BAJAJFINSV
+[PreMarket] Found Yahoo events for BPCL
+[PreMarket] Found Yahoo events for BAJAJFINSV
+[PreMarket] Found Yahoo events for BHARTIARTL
+[PreMarket] Found Yahoo events for BPCL
+[PreMarket] Found Yahoo events for BHARTIARTL
+[PreMarket] Found Yahoo events for BRITANNIA
+[PreMarket] Found Yahoo events for BRITANNIA
+[PreMarket] Found Yahoo events for CIPLA
+[PreMarket] Found Yahoo events for CIPLA
+[PreMarket] Found Yahoo events for COALINDIA
+[PreMarket] Found Yahoo events for COALINDIA
+[PreMarket] Found Yahoo events for DIVISLAB
+[PreMarket] Found Yahoo events for DRREDDY
+[PreMarket] Found Yahoo events for DIVISLAB
+[PreMarket] Found Yahoo events for EICHERMOT
+[PreMarket] Found Yahoo events for DRREDDY
+[PreMarket] Found Yahoo events for EICHERMOT
+[PreMarket] Found Yahoo events for HCLTECH
+[PreMarket] Found Yahoo events for HCLTECH
+[PreMarket] Found Yahoo events for HDFCLIFE
+[PreMarket] Found Yahoo events for HDFCBANK
+[Heartbeat] Ticks: 680 (WS:0, Poll:680) | N:25424.65 | BN:61047.3 | VIX:14.0 | S:82225.92
+[PreMarket] Found Yahoo events for HDFCBANK
+[PreMarket] Found Yahoo events for HDFCLIFE
+[PreMarket] Found Yahoo events for HEROMOTOCO
+[PreMarket] Found Yahoo events for HEROMOTOCO
+[PreMarket] Found Yahoo events for HINDUNILVR
+[PreMarket] Found Yahoo events for HINDUNILVR
+[PreMarket] Found Yahoo events for ICICIBANK
+[PreMarket] Found Yahoo events for ICICIBANK
+[PreMarket] Found Yahoo events for INDUSINDBK
+[PreMarket] Found Yahoo events for INFY
+[PreMarket] Found Yahoo events for INDUSINDBK
+[PreMarket] Found Yahoo events for INFY
+[PreMarket] Found Yahoo events for KOTAKBANK
+[PreMarket] Found Yahoo events for LTIM
+[PreMarket] Found Yahoo events for LT
+[PreMarket] Found Yahoo events for LTIM
+[PreMarket] Found Yahoo events for KOTAKBANK
+[PreMarket] Found Yahoo events for M&M
+[PreMarket] Found Yahoo events for MARUTI
+[PreMarket] Found Yahoo events for LT
+[PreMarket] Found Yahoo events for M&M
+[PreMarket] Found Yahoo events for MARUTI
+[PreMarket] Found Yahoo events for NESTLEIND
+[PreMarket] Found Yahoo events for NESTLEIND
+[PreMarket] Found Yahoo events for SBIN
+[PreMarket] Found Yahoo events for RELIANCE
+[Heartbeat] Ticks: 720 (WS:0, Poll:720) | N:25424.65 | BN:61047.3 | VIX:14.0 | S:82225.92
+[PreMarket] Found Yahoo events for RELIANCE
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: TATAMOTORS.NS"}}}
+[PreMarket] Found Yahoo events for TCS
+[PreMarket] Found Yahoo events for SBIN
+[PreMarket] Found Yahoo events for TATACONSUM
+[PreMarket] Found Yahoo events for TATACONSUM
+[PreMarket] Found Yahoo events for TCS
+[PreMarket] Found Yahoo events for TATASTEEL
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: TATAMOTORS.NS"}}}
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: TATAMOTORS.NS"}}}
+$TATAMOTORS.NS: possibly delisted; no timezone found
+[PreMarket] Found Yahoo events for TECHM
+[PreMarket] Found Yahoo events for TATASTEEL
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: TATAMOTORS.NS"}}}
+$TATAMOTORS.NS: possibly delisted; no timezone found
+[PreMarket] Found Yahoo events for TITAN
+[PreMarket] Found Yahoo events for TECHM
+[PreMarket] Found Yahoo events for ULTRACEMCO
+[PreMarket] Found Yahoo events for TITAN
+[PreMarket] Found Yahoo events for WIPRO
+[PreMarket] Priority Scan Complete. Found 22 local events.
+[PreMarket] Starting Background Broad Market Scan for 966 symbols...
+[PreMarket] Market-Wide Quarterly Sync Complete. Found 22 in Q4 (Jan-Mar) 2026, 38 in Q1 (Apr-Jun) 2026
+[PreMarket] Background Refresh Complete.
+[PreMarket] Found Yahoo events for ULTRACEMCO
+[PreMarket] Found Yahoo events for WIPRO
+[PreMarket] Priority Scan Complete. Found 22 local events.
+[PreMarket] Starting Background Broad Market Scan for 966 symbols...
+[PreMarket] Market-Wide Quarterly Sync Complete. Found 22 in Q4 (Jan-Mar) 2026, 38 in Q1 (Apr-Jun) 2026
+[PreMarket] Static Snapshot (Full) Captured.
+[Supabase] Pre-market snapshot saved for 2026-02-24
+[Heartbeat] Ticks: 780 (WS:0, Poll:780) | N:25424.65 | BN:61047.3 | VIX:14.0 | S:82225.92
+[PreMarket] Found Yahoo events for AARTIIND
+[PreMarket] Found Yahoo events for AARTIIND
+[Heartbeat] Ticks: 820 (WS:0, Poll:820) | N:25424.65 | BN:61047.3 | VIX:14.0 | S:82225.92
+[PreMarket] Found Yahoo events for ABB
+[PreMarket] Found Yahoo events for AAVAS
+[PreMarket] Found Yahoo events for AAVAS
+[PreMarket] Found Yahoo events for ACC
+[PreMarket] Found Yahoo events for ABB
+[PreMarket] Found Yahoo events for ACC
+[Heartbeat] Ticks: 880 (WS:0, Poll:880) | N:25424.65 | BN:61047.3 | VIX:14.0 | S:82225.92
+[Heartbeat] Ticks: 920 (WS:0, Poll:920) | N:25424.65 | BN:61047.3 | VIX:14.0 | S:82225.92
+[PreMarket] Found Yahoo events for ADANIGREEN
+[PreMarket] Found Yahoo events for ADANIENSOL
+[PreMarket] Found Yahoo events for ADANIENSOL
+[PreMarket] Found Yahoo events for ADANIGREEN
+[Heartbeat] Ticks: 980 (WS:0, Poll:980) | N:25424.65 | BN:61047.3 | VIX:14.0 | S:82225.92
+[Heartbeat] Ticks: 1020 (WS:0, Poll:1020) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 1080 (WS:0, Poll:1080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 1120 (WS:0, Poll:1120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for AMBUJACEM
+[PreMarket] Found Yahoo events for AMBUJACEM
+[Heartbeat] Ticks: 1180 (WS:0, Poll:1180) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 1220 (WS:0, Poll:1220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for APOLLOTYRE
+[PreMarket] Found Yahoo events for APOLLOTYRE
+[Heartbeat] Ticks: 1280 (WS:0, Poll:1280) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 1340 (WS:0, Poll:1340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 1380 (WS:0, Poll:1380) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for ATGL
+[PreMarket] Found Yahoo events for ATGL
+[Heartbeat] Ticks: 1440 (WS:0, Poll:1440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for ATUL
+[PreMarket] Found Yahoo events for ATUL
+[Heartbeat] Ticks: 1500 (WS:0, Poll:1500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 1560 (WS:0, Poll:1560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 1600 (WS:0, Poll:1600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for BAJAJHLDNG
+[PreMarket] Found Yahoo events for BAJAJHLDNG
+[Heartbeat] Ticks: 1660 (WS:0, Poll:1660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 1700 (WS:0, Poll:1700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for BANDHANBNK
+[PreMarket] Found Yahoo events for BANKBARODA
+[PreMarket] Found Yahoo events for BANDHANBNK
+[PreMarket] Found Yahoo events for BANKBARODA
+[Heartbeat] Ticks: 1760 (WS:0, Poll:1760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for BERGEPAINT
+[PreMarket] Found Yahoo events for BERGEPAINT
+[Heartbeat] Ticks: 1860 (WS:0, Poll:1860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for BHARATFORG
+[Heartbeat] Ticks: 1920 (WS:0, Poll:1920) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for BHARATFORG
+[PreMarket] Found Yahoo events for BHEL
+[PreMarket] Found Yahoo events for BHEL
+[Heartbeat] Ticks: 1960 (WS:0, Poll:1960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for BLUESTARCO
+[PreMarket] Found Yahoo events for BLUESTARCO
+[Heartbeat] Ticks: 2020 (WS:0, Poll:2020) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for BOSCHLTD
+[Heartbeat] Ticks: 2080 (WS:0, Poll:2080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for BOSCHLTD
+[PreMarket] Found Yahoo events for BSOFT
+[PreMarket] Found Yahoo events for BSOFT
+[Heartbeat] Ticks: 2120 (WS:0, Poll:2120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for CAMS
+[PreMarket] Found Yahoo events for CANBK
+[Heartbeat] Ticks: 2180 (WS:0, Poll:2180) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for CAMS
+[PreMarket] Found Yahoo events for CANBK
+[PreMarket] Found Yahoo events for CARBORUNIV
+[PreMarket] Found Yahoo events for CASTROLIND
+[PreMarket] Found Yahoo events for CARBORUNIV
+[PreMarket] Found Yahoo events for CASTROLIND
+[Heartbeat] Ticks: 2220 (WS:0, Poll:2220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for CESC
+[PreMarket] Found Yahoo events for CGPOWER
+[PreMarket] Found Yahoo events for CESC
+[PreMarket] Found Yahoo events for CHAMBLFERT
+[Heartbeat] Ticks: 2280 (WS:0, Poll:2280) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for CGPOWER
+[PreMarket] Found Yahoo events for CHAMBLFERT
+[Heartbeat] Ticks: 2320 (WS:0, Poll:2320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for CHOLAFIN
+[PreMarket] Found Yahoo events for CLEAN
+[PreMarket] Found Yahoo events for CHOLAFIN
+[PreMarket] Found Yahoo events for CLEAN
+[Heartbeat] Ticks: 2380 (WS:0, Poll:2380) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for COROMANDEL
+[PreMarket] Found Yahoo events for COROMANDEL
+[Heartbeat] Ticks: 2480 (WS:0, Poll:2480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 2540 (WS:0, Poll:2540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for CUB
+[PreMarket] Found Yahoo events for CUB
+[PreMarket] Found Yahoo events for CYIENT
+[PreMarket] Found Yahoo events for DALBHARAT
+[PreMarket] Found Yahoo events for CYIENT
+[PreMarket] Found Yahoo events for DABUR
+[PreMarket] Found Yahoo events for DABUR
+[PreMarket] Found Yahoo events for DALBHARAT
+[Heartbeat] Ticks: 2640 (WS:0, Poll:2640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 2700 (WS:0, Poll:2700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for DELHIVERY
+[PreMarket] Found Yahoo events for DELHIVERY
+[Heartbeat] Ticks: 2740 (WS:0, Poll:2740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 2800 (WS:0, Poll:2800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 2900 (WS:0, Poll:2900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 3000 (WS:0, Poll:3000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for ESCORTS
+[PreMarket] Found Yahoo events for ETERNAL
+[PreMarket] Found Yahoo events for ESCORTS
+[PreMarket] Found Yahoo events for ETERNAL
+[PreMarket] Found Yahoo events for EXIDEIND
+[Heartbeat] Ticks: 3060 (WS:0, Poll:3060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for EXIDEIND
+[Heartbeat] Ticks: 3120 (WS:0, Poll:3120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for FEDERALBNK
+[PreMarket] Found Yahoo events for FEDERALBNK
+[Heartbeat] Ticks: 3160 (WS:0, Poll:3160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for GAIL
+[Heartbeat] Ticks: 3220 (WS:0, Poll:3220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for GAIL
+[Heartbeat] Ticks: 3280 (WS:0, Poll:3280) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 3320 (WS:0, Poll:3320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 3380 (WS:0, Poll:3380) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 3420 (WS:0, Poll:3420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for GLENMARK
+[PreMarket] Found Yahoo events for GLENMARK
+[Heartbeat] Ticks: 3480 (WS:0, Poll:3480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for GODREJCP
+[PreMarket] Found Yahoo events for GODREJIND
+[PreMarket] Found Yahoo events for GODREJCP
+[PreMarket] Found Yahoo events for GODREJIND
+[Heartbeat] Ticks: 3580 (WS:0, Poll:3580) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for GRINFRA
+[Heartbeat] Ticks: 3640 (WS:0, Poll:3640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for GRINFRA
+[PreMarket] Found Yahoo events for HAL
+[PreMarket] Found Yahoo events for HAPPSTMNDS
+[Heartbeat] Ticks: 3740 (WS:0, Poll:3740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for HAL
+[PreMarket] Found Yahoo events for HAPPSTMNDS
+[Heartbeat] Ticks: 3800 (WS:0, Poll:3800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for HATSUN
+[PreMarket] Found Yahoo events for HAVELLS
+[PreMarket] Found Yahoo events for HATSUN
+[PreMarket] Found Yahoo events for HAVELLS
+[PreMarket] Found Yahoo events for HDFCAMC
+[PreMarket] Found Yahoo events for HDFCAMC
+[Heartbeat] Ticks: 3840 (WS:0, Poll:3840) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 3900 (WS:0, Poll:3900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 4000 (WS:0, Poll:4000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for HINDPETRO
+[PreMarket] Found Yahoo events for HINDZINC
+[PreMarket] Found Yahoo events for HINDPETRO
+[PreMarket] Found Yahoo events for HINDZINC
+[Heartbeat] Ticks: 4060 (WS:0, Poll:4060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for HONAUT
+[PreMarket] Found Yahoo events for HONAUT
+[Heartbeat] Ticks: 4100 (WS:0, Poll:4100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 4160 (WS:0, Poll:4160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for IEX
+[PreMarket] Found Yahoo events for IDFCFIRSTB
+[PreMarket] Found Yahoo events for IDFCFIRSTB
+[PreMarket] Found Yahoo events for IEX
+[PreMarket] Found Yahoo events for INDHOTEL
+[PreMarket] Found Yahoo events for INDHOTEL
+[PreMarket] Found Yahoo events for INDIAMART
+[PreMarket] Found Yahoo events for INDIAMART
+[Heartbeat] Ticks: 4260 (WS:0, Poll:4260) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 4320 (WS:0, Poll:4320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 4360 (WS:0, Poll:4360) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 4420 (WS:0, Poll:4420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for IOC
+[PreMarket] Found Yahoo events for IOC
+[PreMarket] Found Yahoo events for IRFC
+[PreMarket] Found Yahoo events for IRFC
+[Heartbeat] Ticks: 4460 (WS:0, Poll:4460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 4520 (WS:0, Poll:4520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for JBCHEPHARM
+[PreMarket] Found Yahoo events for JBCHEPHARM
+[PreMarket] Found Yahoo events for JINDALSTEL
+[Heartbeat] Ticks: 4620 (WS:0, Poll:4620) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for JINDALSTEL
+[Heartbeat] Ticks: 4680 (WS:0, Poll:4680) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for KAJARIACER
+[PreMarket] Found Yahoo events for KAJARIACER
+[Heartbeat] Ticks: 4720 (WS:0, Poll:4720) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for KANSAINER
+[Heartbeat] Ticks: 4780 (WS:0, Poll:4780) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for KANSAINER
+[PreMarket] Found Yahoo events for KIMS
+[PreMarket] Found Yahoo events for KIMS
+[Heartbeat] Ticks: 4880 (WS:0, Poll:4880) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for KPIL
+[PreMarket] Found Yahoo events for KPITTECH
+[PreMarket] Found Yahoo events for KPIL
+[PreMarket] Found Yahoo events for KPITTECH
+[Heartbeat] Ticks: 4980 (WS:0, Poll:4980) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for LICHSGFIN
+[PreMarket] Found Yahoo events for LICHSGFIN
+[Heartbeat] Ticks: 5080 (WS:0, Poll:5080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for LMW
+[PreMarket] Found Yahoo events for LODHA
+[PreMarket] Found Yahoo events for LODHA
+[PreMarket] Found Yahoo events for LMW
+[Heartbeat] Ticks: 5180 (WS:0, Poll:5180) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for LUPIN
+[PreMarket] Found Yahoo events for LUPIN
+[Heartbeat] Ticks: 5240 (WS:0, Poll:5240) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 5280 (WS:0, Poll:5280) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 5340 (WS:0, Poll:5340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 5380 (WS:0, Poll:5380) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for MARICO
+[PreMarket] Found Yahoo events for MARICO
+[PreMarket] Found Yahoo events for MASTEK
+[PreMarket] Found Yahoo events for MASTEK
+[Heartbeat] Ticks: 5440 (WS:0, Poll:5440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for METROPOLIS
+[PreMarket] Found Yahoo events for MFSL
+[PreMarket] Found Yahoo events for METROPOLIS
+[PreMarket] Found Yahoo events for MFSL
+[Heartbeat] Ticks: 5540 (WS:0, Poll:5540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 5640 (WS:0, Poll:5640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 5740 (WS:0, Poll:5740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for MPHASIS
+[PreMarket] Found Yahoo events for MPHASIS
+[PreMarket] Found Yahoo events for MRF
+[Heartbeat] Ticks: 5840 (WS:0, Poll:5840) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for MSUMI
+[PreMarket] Found Yahoo events for MRF
+[PreMarket] Found Yahoo events for MSUMI
+[Heartbeat] Ticks: 5900 (WS:0, Poll:5900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for NATIONALUM
+[Heartbeat] Ticks: 5940 (WS:0, Poll:5940) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for NATIONALUM
+[PreMarket] Found Yahoo events for NCC
+[PreMarket] Found Yahoo events for NCC
+[Heartbeat] Ticks: 6000 (WS:0, Poll:6000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 6100 (WS:0, Poll:6100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 6160 (WS:0, Poll:6160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 6260 (WS:0, Poll:6260) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for OFSS
+[PreMarket] Found Yahoo events for OFSS
+[Heartbeat] Ticks: 6360 (WS:0, Poll:6360) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 6460 (WS:0, Poll:6460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for PAYTM
+[PreMarket] Found Yahoo events for PAYTM
+[PreMarket] Found Yahoo events for PGHH
+[PreMarket] Found Yahoo events for PGHH
+[Heartbeat] Ticks: 6500 (WS:0, Poll:6500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for PIDILITIND
+[Heartbeat] Ticks: 6560 (WS:0, Poll:6560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for PIDILITIND
+[PreMarket] Found Yahoo events for PNB
+[PreMarket] Found Yahoo events for PNB
+[PreMarket] Found Yahoo events for POLICYBZR
+[PreMarket] Found Yahoo events for POLICYBZR
+[Heartbeat] Ticks: 6600 (WS:0, Poll:6600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for POLYCAB
+[PreMarket] Found Yahoo events for POLYCAB
+[Heartbeat] Ticks: 6660 (WS:0, Poll:6660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 6700 (WS:0, Poll:6700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 6760 (WS:0, Poll:6760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 6800 (WS:0, Poll:6800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for RADICO
+[PreMarket] Found Yahoo events for RADICO
+[Heartbeat] Ticks: 6860 (WS:0, Poll:6860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 6900 (WS:0, Poll:6900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 6960 (WS:0, Poll:6960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 7060 (WS:0, Poll:7060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 7160 (WS:0, Poll:7160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 7260 (WS:0, Poll:7260) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 7320 (WS:0, Poll:7320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for SCHAEFFLER
+[PreMarket] Found Yahoo events for SCHAEFFLER
+[Heartbeat] Ticks: 7360 (WS:0, Poll:7360) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 7420 (WS:0, Poll:7420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 7460 (WS:0, Poll:7460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 7520 (WS:0, Poll:7520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for SHREECEM
+[PreMarket] Found Yahoo events for SHREECEM
+[Heartbeat] Ticks: 7620 (WS:0, Poll:7620) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for SHRIRAMFIN
+[PreMarket] Found Yahoo events for SHRIRAMFIN
+[Heartbeat] Ticks: 7680 (WS:0, Poll:7680) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for SIEMENS
+[PreMarket] Found Yahoo events for SIEMENS
+[Heartbeat] Ticks: 7720 (WS:0, Poll:7720) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 7780 (WS:0, Poll:7780) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for SKFINDIA
+[PreMarket] Found Yahoo events for SKFINDIA
+[Heartbeat] Ticks: 7880 (WS:0, Poll:7880) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for SONACOMS
+[PreMarket] Found Yahoo events for SONACOMS
+[PreMarket] Found Yahoo events for SONATSOFTW
+[PreMarket] Found Yahoo events for SONATSOFTW
+[PreMarket] Found Yahoo events for SRF
+[Heartbeat] Ticks: 7980 (WS:0, Poll:7980) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for SRF
+[PreMarket] Found Yahoo events for STARHEALTH
+[PreMarket] Found Yahoo events for STARHEALTH
+[Heartbeat] Ticks: 8080 (WS:0, Poll:8080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 8140 (WS:0, Poll:8140) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for SUNDRMFAST
+[PreMarket] Found Yahoo events for SUNDRMFAST
+[Heartbeat] Ticks: 8180 (WS:0, Poll:8180) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for SUPREMEIND
+[PreMarket] Found Yahoo events for SUPREMEIND
+[Heartbeat] Ticks: 8240 (WS:0, Poll:8240) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for SYNGENE
+[PreMarket] Found Yahoo events for SYNGENE
+[Heartbeat] Ticks: 8280 (WS:0, Poll:8280) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for TATACHEM
+[PreMarket] Found Yahoo events for TATACOMM
+[PreMarket] Found Yahoo events for TATACHEM
+[PreMarket] Found Yahoo events for TATAELXSI
+[PreMarket] Found Yahoo events for TATACOMM
+[PreMarket] Found Yahoo events for TATAELXSI
+[PreMarket] Found Yahoo events for TATAPOWER
+[Heartbeat] Ticks: 8340 (WS:0, Poll:8340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for TATAPOWER
+[Heartbeat] Ticks: 8440 (WS:0, Poll:8440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for THERMAX
+[PreMarket] Found Yahoo events for TIINDIA
+[PreMarket] Found Yahoo events for THERMAX
+[PreMarket] Found Yahoo events for TIINDIA
+[Heartbeat] Ticks: 8500 (WS:0, Poll:8500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for TMPV
+[PreMarket] Found Yahoo events for TMPV
+[Heartbeat] Ticks: 8540 (WS:0, Poll:8540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for TRENT
+[PreMarket] Found Yahoo events for TRENT
+[Heartbeat] Ticks: 8600 (WS:0, Poll:8600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for TVSMOTOR
+[PreMarket] Found Yahoo events for TVSMOTOR
+[Heartbeat] Ticks: 8700 (WS:0, Poll:8700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for UNIONBANK
+[PreMarket] Found Yahoo events for UNIONBANK
+[Heartbeat] Ticks: 8800 (WS:0, Poll:8800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 8900 (WS:0, Poll:8900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 8960 (WS:0, Poll:8960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 9000 (WS:0, Poll:9000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for VOLTAS
+[PreMarket] Found Yahoo events for VOLTAS
+[Heartbeat] Ticks: 9100 (WS:0, Poll:9100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Found Yahoo events for ZEEL
+[PreMarket] Found Yahoo events for ZEEL
+[Heartbeat] Ticks: 9200 (WS:0, Poll:9200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[PreMarket] Background Broad Market Scan Finished.
+[PreMarket] Background Broad Market Scan Finished.
+[Heartbeat] Ticks: 9300 (WS:0, Poll:9300) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 9400 (WS:0, Poll:9400) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 9500 (WS:0, Poll:9500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 9540 (WS:0, Poll:9540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 9600 (WS:0, Poll:9600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 9640 (WS:0, Poll:9640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 9700 (WS:0, Poll:9700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 9740 (WS:0, Poll:9740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 9800 (WS:0, Poll:9800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 9840 (WS:0, Poll:9840) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 9940 (WS:0, Poll:9940) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 10000 (WS:0, Poll:10000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 10060 (WS:0, Poll:10060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 10100 (WS:0, Poll:10100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 10200 (WS:0, Poll:10200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 10240 (WS:0, Poll:10240) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 10300 (WS:0, Poll:10300) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 10340 (WS:0, Poll:10340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 10400 (WS:0, Poll:10400) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 10440 (WS:0, Poll:10440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 10500 (WS:0, Poll:10500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 10600 (WS:0, Poll:10600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 10700 (WS:0, Poll:10700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 10740 (WS:0, Poll:10740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 10800 (WS:0, Poll:10800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 10840 (WS:0, Poll:10840) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 10900 (WS:0, Poll:10900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 10940 (WS:0, Poll:10940) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 11040 (WS:0, Poll:11040) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 11100 (WS:0, Poll:11100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 11140 (WS:0, Poll:11140) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 11240 (WS:0, Poll:11240) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 11340 (WS:0, Poll:11340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 11380 (WS:0, Poll:11380) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 11440 (WS:0, Poll:11440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 11480 (WS:0, Poll:11480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 11540 (WS:0, Poll:11540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 11580 (WS:0, Poll:11580) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 11640 (WS:0, Poll:11640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 11700 (WS:0, Poll:11700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 11800 (WS:0, Poll:11800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 11900 (WS:0, Poll:11900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 12000 (WS:0, Poll:12000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 12040 (WS:0, Poll:12040) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 12100 (WS:0, Poll:12100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 12140 (WS:0, Poll:12140) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 12200 (WS:0, Poll:12200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 12240 (WS:0, Poll:12240) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 12300 (WS:0, Poll:12300) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 12340 (WS:0, Poll:12340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 12400 (WS:0, Poll:12400) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 12440 (WS:0, Poll:12440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 12540 (WS:0, Poll:12540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 12640 (WS:0, Poll:12640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 12680 (WS:0, Poll:12680) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 12740 (WS:0, Poll:12740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 12840 (WS:0, Poll:12840) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 12880 (WS:0, Poll:12880) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 12940 (WS:0, Poll:12940) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 12980 (WS:0, Poll:12980) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 13040 (WS:0, Poll:13040) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 13080 (WS:0, Poll:13080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 13180 (WS:0, Poll:13180) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 13280 (WS:0, Poll:13280) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 13320 (WS:0, Poll:13320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 13380 (WS:0, Poll:13380) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 13420 (WS:0, Poll:13420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 13480 (WS:0, Poll:13480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 13520 (WS:0, Poll:13520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 13620 (WS:0, Poll:13620) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 13720 (WS:0, Poll:13720) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 13760 (WS:0, Poll:13760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 13820 (WS:0, Poll:13820) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 13860 (WS:0, Poll:13860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 13880 (WS:0, Poll:13880) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 13920 (WS:0, Poll:13920) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 14020 (WS:0, Poll:14020) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 14120 (WS:0, Poll:14120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 14220 (WS:0, Poll:14220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 14320 (WS:0, Poll:14320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 14360 (WS:0, Poll:14360) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 14420 (WS:0, Poll:14420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 14480 (WS:0, Poll:14480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 14520 (WS:0, Poll:14520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 14620 (WS:0, Poll:14620) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 14720 (WS:0, Poll:14720) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 14780 (WS:0, Poll:14780) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 14820 (WS:0, Poll:14820) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 14880 (WS:0, Poll:14880) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 14920 (WS:0, Poll:14920) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 14980 (WS:0, Poll:14980) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 15020 (WS:0, Poll:15020) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 15080 (WS:0, Poll:15080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 15120 (WS:0, Poll:15120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 15220 (WS:0, Poll:15220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 15320 (WS:0, Poll:15320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 15420 (WS:0, Poll:15420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 15520 (WS:0, Poll:15520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 15620 (WS:0, Poll:15620) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 15660 (WS:0, Poll:15660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 15720 (WS:0, Poll:15720) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 15760 (WS:0, Poll:15760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 15860 (WS:0, Poll:15860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 15960 (WS:0, Poll:15960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 16060 (WS:0, Poll:16060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 16120 (WS:0, Poll:16120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 16220 (WS:0, Poll:16220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 16320 (WS:0, Poll:16320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 16420 (WS:0, Poll:16420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 16520 (WS:0, Poll:16520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 16620 (WS:0, Poll:16620) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 16720 (WS:0, Poll:16720) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 16760 (WS:0, Poll:16760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 16820 (WS:0, Poll:16820) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 16860 (WS:0, Poll:16860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 16920 (WS:0, Poll:16920) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 16960 (WS:0, Poll:16960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 17060 (WS:0, Poll:17060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 17160 (WS:0, Poll:17160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 17220 (WS:0, Poll:17220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 17260 (WS:0, Poll:17260) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 17320 (WS:0, Poll:17320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 17360 (WS:0, Poll:17360) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 17420 (WS:0, Poll:17420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 17460 (WS:0, Poll:17460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 17560 (WS:0, Poll:17560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 17600 (WS:0, Poll:17600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 17660 (WS:0, Poll:17660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 17700 (WS:0, Poll:17700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 17760 (WS:0, Poll:17760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 17800 (WS:0, Poll:17800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 17900 (WS:0, Poll:17900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 18000 (WS:0, Poll:18000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 18040 (WS:0, Poll:18040) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 18100 (WS:0, Poll:18100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 18140 (WS:0, Poll:18140) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 18200 (WS:0, Poll:18200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 18240 (WS:0, Poll:18240) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 18340 (WS:0, Poll:18340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 18440 (WS:0, Poll:18440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 18480 (WS:0, Poll:18480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 18540 (WS:0, Poll:18540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 18580 (WS:0, Poll:18580) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 18680 (WS:0, Poll:18680) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 18780 (WS:0, Poll:18780) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 18820 (WS:0, Poll:18820) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 18880 (WS:0, Poll:18880) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 18940 (WS:0, Poll:18940) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 18980 (WS:0, Poll:18980) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 19080 (WS:0, Poll:19080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 19120 (WS:0, Poll:19120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 19180 (WS:0, Poll:19180) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 19220 (WS:0, Poll:19220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 19280 (WS:0, Poll:19280) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 19320 (WS:0, Poll:19320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 19420 (WS:0, Poll:19420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 19460 (WS:0, Poll:19460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 19560 (WS:0, Poll:19560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 19600 (WS:0, Poll:19600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 19660 (WS:0, Poll:19660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 19700 (WS:0, Poll:19700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 19760 (WS:0, Poll:19760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 19800 (WS:0, Poll:19800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 19900 (WS:0, Poll:19900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 19940 (WS:0, Poll:19940) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 20000 (WS:0, Poll:20000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 20040 (WS:0, Poll:20040) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 20100 (WS:0, Poll:20100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 20140 (WS:0, Poll:20140) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 20240 (WS:0, Poll:20240) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 20340 (WS:0, Poll:20340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 20380 (WS:0, Poll:20380) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 20440 (WS:0, Poll:20440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 20480 (WS:0, Poll:20480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 20540 (WS:0, Poll:20540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 20580 (WS:0, Poll:20580) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 20640 (WS:0, Poll:20640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 20680 (WS:0, Poll:20680) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 20780 (WS:0, Poll:20780) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 20820 (WS:0, Poll:20820) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 20880 (WS:0, Poll:20880) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 20920 (WS:0, Poll:20920) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 21020 (WS:0, Poll:21020) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 21120 (WS:0, Poll:21120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 21220 (WS:0, Poll:21220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 21260 (WS:0, Poll:21260) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 21360 (WS:0, Poll:21360) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 21400 (WS:0, Poll:21400) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 21460 (WS:0, Poll:21460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 21500 (WS:0, Poll:21500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 21560 (WS:0, Poll:21560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 21600 (WS:0, Poll:21600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 21700 (WS:0, Poll:21700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 21740 (WS:0, Poll:21740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 21800 (WS:0, Poll:21800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 21840 (WS:0, Poll:21840) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 21940 (WS:0, Poll:21940) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 21980 (WS:0, Poll:21980) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 22040 (WS:0, Poll:22040) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 22080 (WS:0, Poll:22080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 22180 (WS:0, Poll:22180) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 22220 (WS:0, Poll:22220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 22280 (WS:0, Poll:22280) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 22320 (WS:0, Poll:22320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 22420 (WS:0, Poll:22420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 22520 (WS:0, Poll:22520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 22560 (WS:0, Poll:22560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 22620 (WS:0, Poll:22620) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 22660 (WS:0, Poll:22660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 22720 (WS:0, Poll:22720) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 22760 (WS:0, Poll:22760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 22860 (WS:0, Poll:22860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 22900 (WS:0, Poll:22900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 22960 (WS:0, Poll:22960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 23000 (WS:0, Poll:23000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 23100 (WS:0, Poll:23100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 23140 (WS:0, Poll:23140) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 23200 (WS:0, Poll:23200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 23240 (WS:0, Poll:23240) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 23300 (WS:0, Poll:23300) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 23340 (WS:0, Poll:23340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 23440 (WS:0, Poll:23440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 23480 (WS:0, Poll:23480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 23540 (WS:0, Poll:23540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 23580 (WS:0, Poll:23580) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 23640 (WS:0, Poll:23640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 23680 (WS:0, Poll:23680) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 23740 (WS:0, Poll:23740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 23780 (WS:0, Poll:23780) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 23880 (WS:0, Poll:23880) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 23980 (WS:0, Poll:23980) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 24020 (WS:0, Poll:24020) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 24080 (WS:0, Poll:24080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 24120 (WS:0, Poll:24120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 24220 (WS:0, Poll:24220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 24260 (WS:0, Poll:24260) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 24320 (WS:0, Poll:24320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 24360 (WS:0, Poll:24360) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 24460 (WS:0, Poll:24460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 24560 (WS:0, Poll:24560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 24600 (WS:0, Poll:24600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 24660 (WS:0, Poll:24660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 24700 (WS:0, Poll:24700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 24760 (WS:0, Poll:24760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 24800 (WS:0, Poll:24800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 24900 (WS:0, Poll:24900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 24940 (WS:0, Poll:24940) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 25000 (WS:0, Poll:25000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 25040 (WS:0, Poll:25040) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 25140 (WS:0, Poll:25140) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 25240 (WS:0, Poll:25240) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 25280 (WS:0, Poll:25280) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 25340 (WS:0, Poll:25340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 25380 (WS:0, Poll:25380) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 25480 (WS:0, Poll:25480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 25580 (WS:0, Poll:25580) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 25680 (WS:0, Poll:25680) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 25720 (WS:0, Poll:25720) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 25780 (WS:0, Poll:25780) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 25820 (WS:0, Poll:25820) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 25860 (WS:0, Poll:25860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 25920 (WS:0, Poll:25920) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 25960 (WS:0, Poll:25960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 26020 (WS:0, Poll:26020) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 26060 (WS:0, Poll:26060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 26160 (WS:0, Poll:26160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 26260 (WS:0, Poll:26260) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 26360 (WS:0, Poll:26360) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 26400 (WS:0, Poll:26400) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 26460 (WS:0, Poll:26460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 26500 (WS:0, Poll:26500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 26600 (WS:0, Poll:26600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 26700 (WS:0, Poll:26700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 26740 (WS:0, Poll:26740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 26800 (WS:0, Poll:26800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 26840 (WS:0, Poll:26840) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 26940 (WS:0, Poll:26940) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 27040 (WS:0, Poll:27040) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 27080 (WS:0, Poll:27080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 27140 (WS:0, Poll:27140) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 27180 (WS:0, Poll:27180) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 27240 (WS:0, Poll:27240) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 27280 (WS:0, Poll:27280) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 27380 (WS:0, Poll:27380) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 27480 (WS:0, Poll:27480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 27520 (WS:0, Poll:27520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 27580 (WS:0, Poll:27580) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 27620 (WS:0, Poll:27620) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 27680 (WS:0, Poll:27680) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 27720 (WS:0, Poll:27720) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 27820 (WS:0, Poll:27820) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 27920 (WS:0, Poll:27920) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 27960 (WS:0, Poll:27960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 28020 (WS:0, Poll:28020) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 28060 (WS:0, Poll:28060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 28100 (WS:0, Poll:28100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 28160 (WS:0, Poll:28160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 28200 (WS:0, Poll:28200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 28300 (WS:0, Poll:28300) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 28400 (WS:0, Poll:28400) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 28440 (WS:0, Poll:28440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 28500 (WS:0, Poll:28500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 28540 (WS:0, Poll:28540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 28600 (WS:0, Poll:28600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 28640 (WS:0, Poll:28640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 28680 (WS:0, Poll:28680) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 28740 (WS:0, Poll:28740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 28780 (WS:0, Poll:28780) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 28840 (WS:0, Poll:28840) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 28880 (WS:0, Poll:28880) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 28980 (WS:0, Poll:28980) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 29020 (WS:0, Poll:29020) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 29080 (WS:0, Poll:29080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 29120 (WS:0, Poll:29120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 29180 (WS:0, Poll:29180) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 29220 (WS:0, Poll:29220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 29320 (WS:0, Poll:29320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 29360 (WS:0, Poll:29360) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 29420 (WS:0, Poll:29420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 29460 (WS:0, Poll:29460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 29520 (WS:0, Poll:29520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 29560 (WS:0, Poll:29560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 29660 (WS:0, Poll:29660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 29760 (WS:0, Poll:29760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 29800 (WS:0, Poll:29800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 29860 (WS:0, Poll:29860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 29920 (WS:0, Poll:29920) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 29960 (WS:0, Poll:29960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 30060 (WS:0, Poll:30060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 30160 (WS:0, Poll:30160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 30200 (WS:0, Poll:30200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 30260 (WS:0, Poll:30260) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 30300 (WS:0, Poll:30300) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 30400 (WS:0, Poll:30400) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 30440 (WS:0, Poll:30440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 30500 (WS:0, Poll:30500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 30540 (WS:0, Poll:30540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 30600 (WS:0, Poll:30600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 30640 (WS:0, Poll:30640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 30740 (WS:0, Poll:30740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 30780 (WS:0, Poll:30780) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 30840 (WS:0, Poll:30840) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 30880 (WS:0, Poll:30880) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 30940 (WS:0, Poll:30940) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 30980 (WS:0, Poll:30980) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 31080 (WS:0, Poll:31080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 31180 (WS:0, Poll:31180) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 31220 (WS:0, Poll:31220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 31280 (WS:0, Poll:31280) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 31320 (WS:0, Poll:31320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 31420 (WS:0, Poll:31420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 31520 (WS:0, Poll:31520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 31560 (WS:0, Poll:31560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 31620 (WS:0, Poll:31620) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 31660 (WS:0, Poll:31660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 31760 (WS:0, Poll:31760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 31800 (WS:0, Poll:31800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 31860 (WS:0, Poll:31860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 31900 (WS:0, Poll:31900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 32000 (WS:0, Poll:32000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 32040 (WS:0, Poll:32040) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 32100 (WS:0, Poll:32100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 32140 (WS:0, Poll:32140) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 32200 (WS:0, Poll:32200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 32240 (WS:0, Poll:32240) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 32300 (WS:0, Poll:32300) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 32340 (WS:0, Poll:32340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 32440 (WS:0, Poll:32440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 32480 (WS:0, Poll:32480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 32540 (WS:0, Poll:32540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 32580 (WS:0, Poll:32580) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 32640 (WS:0, Poll:32640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 32680 (WS:0, Poll:32680) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 32780 (WS:0, Poll:32780) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 32820 (WS:0, Poll:32820) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 32920 (WS:0, Poll:32920) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 32960 (WS:0, Poll:32960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 33020 (WS:0, Poll:33020) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 33060 (WS:0, Poll:33060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 33120 (WS:0, Poll:33120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 33160 (WS:0, Poll:33160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 33260 (WS:0, Poll:33260) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 33360 (WS:0, Poll:33360) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 33400 (WS:0, Poll:33400) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 33460 (WS:0, Poll:33460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 33500 (WS:0, Poll:33500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 33600 (WS:0, Poll:33600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 33700 (WS:0, Poll:33700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 33740 (WS:0, Poll:33740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 33800 (WS:0, Poll:33800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 33840 (WS:0, Poll:33840) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 33940 (WS:0, Poll:33940) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 34040 (WS:0, Poll:34040) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 34080 (WS:0, Poll:34080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 34140 (WS:0, Poll:34140) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 34180 (WS:0, Poll:34180) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 34280 (WS:0, Poll:34280) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 34380 (WS:0, Poll:34380) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 34420 (WS:0, Poll:34420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 34480 (WS:0, Poll:34480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 34520 (WS:0, Poll:34520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 34620 (WS:0, Poll:34620) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 34660 (WS:0, Poll:34660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 34720 (WS:0, Poll:34720) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 34760 (WS:0, Poll:34760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 34820 (WS:0, Poll:34820) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 34860 (WS:0, Poll:34860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 34960 (WS:0, Poll:34960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 35000 (WS:0, Poll:35000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 35060 (WS:0, Poll:35060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 35100 (WS:0, Poll:35100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 35160 (WS:0, Poll:35160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 35200 (WS:0, Poll:35200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 35300 (WS:0, Poll:35300) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 35340 (WS:0, Poll:35340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 35400 (WS:0, Poll:35400) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 35440 (WS:0, Poll:35440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 35500 (WS:0, Poll:35500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 35540 (WS:0, Poll:35540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 35700 (WS:0, Poll:35700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 35740 (WS:0, Poll:35740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 35800 (WS:0, Poll:35800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 35840 (WS:0, Poll:35840) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 35940 (WS:0, Poll:35940) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 36040 (WS:0, Poll:36040) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 36080 (WS:0, Poll:36080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 36140 (WS:0, Poll:36140) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 36180 (WS:0, Poll:36180) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 36280 (WS:0, Poll:36280) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 36380 (WS:0, Poll:36380) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 36420 (WS:0, Poll:36420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 36480 (WS:0, Poll:36480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 36520 (WS:0, Poll:36520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 36620 (WS:0, Poll:36620) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 36660 (WS:0, Poll:36660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 36720 (WS:0, Poll:36720) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 36760 (WS:0, Poll:36760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 36820 (WS:0, Poll:36820) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 36860 (WS:0, Poll:36860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 36960 (WS:0, Poll:36960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 37060 (WS:0, Poll:37060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 37100 (WS:0, Poll:37100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 37160 (WS:0, Poll:37160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 37200 (WS:0, Poll:37200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 37300 (WS:0, Poll:37300) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 37400 (WS:0, Poll:37400) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 37440 (WS:0, Poll:37440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 37500 (WS:0, Poll:37500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 37540 (WS:0, Poll:37540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 37640 (WS:0, Poll:37640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 37680 (WS:0, Poll:37680) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 37740 (WS:0, Poll:37740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 37780 (WS:0, Poll:37780) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 37840 (WS:0, Poll:37840) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 37880 (WS:0, Poll:37880) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 37980 (WS:0, Poll:37980) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 38020 (WS:0, Poll:38020) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 38080 (WS:0, Poll:38080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 38120 (WS:0, Poll:38120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 38180 (WS:0, Poll:38180) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 38220 (WS:0, Poll:38220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 38320 (WS:0, Poll:38320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 38360 (WS:0, Poll:38360) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 38420 (WS:0, Poll:38420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 38460 (WS:0, Poll:38460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 38520 (WS:0, Poll:38520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 38560 (WS:0, Poll:38560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 38660 (WS:0, Poll:38660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 38700 (WS:0, Poll:38700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 38760 (WS:0, Poll:38760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 38800 (WS:0, Poll:38800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 38860 (WS:0, Poll:38860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 38900 (WS:0, Poll:38900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 39000 (WS:0, Poll:39000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 39100 (WS:0, Poll:39100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 39140 (WS:0, Poll:39140) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 39200 (WS:0, Poll:39200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 39240 (WS:0, Poll:39240) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 39340 (WS:0, Poll:39340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 39380 (WS:0, Poll:39380) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 39440 (WS:0, Poll:39440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 39480 (WS:0, Poll:39480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 39540 (WS:0, Poll:39540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 39580 (WS:0, Poll:39580) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 39680 (WS:0, Poll:39680) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 39720 (WS:0, Poll:39720) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 39780 (WS:0, Poll:39780) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 39820 (WS:0, Poll:39820) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 39920 (WS:0, Poll:39920) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 40020 (WS:0, Poll:40020) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 40060 (WS:0, Poll:40060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 40120 (WS:0, Poll:40120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 40160 (WS:0, Poll:40160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 40220 (WS:0, Poll:40220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 40260 (WS:0, Poll:40260) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 40360 (WS:0, Poll:40360) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 40460 (WS:0, Poll:40460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 40500 (WS:0, Poll:40500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 40560 (WS:0, Poll:40560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 40600 (WS:0, Poll:40600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 40700 (WS:0, Poll:40700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 40740 (WS:0, Poll:40740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 40800 (WS:0, Poll:40800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 40860 (WS:0, Poll:40860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 40900 (WS:0, Poll:40900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 41000 (WS:0, Poll:41000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 41100 (WS:0, Poll:41100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 41140 (WS:0, Poll:41140) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 41240 (WS:0, Poll:41240) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 41340 (WS:0, Poll:41340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 41380 (WS:0, Poll:41380) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 41440 (WS:0, Poll:41440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 41480 (WS:0, Poll:41480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 41580 (WS:0, Poll:41580) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 41680 (WS:0, Poll:41680) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 41720 (WS:0, Poll:41720) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 41780 (WS:0, Poll:41780) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 41820 (WS:0, Poll:41820) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 41920 (WS:0, Poll:41920) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 41960 (WS:0, Poll:41960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 42020 (WS:0, Poll:42020) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 42060 (WS:0, Poll:42060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 42120 (WS:0, Poll:42120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 42160 (WS:0, Poll:42160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 42260 (WS:0, Poll:42260) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 42300 (WS:0, Poll:42300) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 42360 (WS:0, Poll:42360) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 42400 (WS:0, Poll:42400) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 42460 (WS:0, Poll:42460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 42500 (WS:0, Poll:42500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 42560 (WS:0, Poll:42560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 42600 (WS:0, Poll:42600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 42660 (WS:0, Poll:42660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 42700 (WS:0, Poll:42700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 42800 (WS:0, Poll:42800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 42840 (WS:0, Poll:42840) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 42900 (WS:0, Poll:42900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 42940 (WS:0, Poll:42940) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 43000 (WS:0, Poll:43000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 43040 (WS:0, Poll:43040) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 43140 (WS:0, Poll:43140) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 43240 (WS:0, Poll:43240) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 43280 (WS:0, Poll:43280) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 43340 (WS:0, Poll:43340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 43380 (WS:0, Poll:43380) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 43480 (WS:0, Poll:43480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 43520 (WS:0, Poll:43520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 43580 (WS:0, Poll:43580) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 43620 (WS:0, Poll:43620) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 43680 (WS:0, Poll:43680) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 43720 (WS:0, Poll:43720) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 43820 (WS:0, Poll:43820) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 43920 (WS:0, Poll:43920) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 43960 (WS:0, Poll:43960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 44020 (WS:0, Poll:44020) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 44060 (WS:0, Poll:44060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 44160 (WS:0, Poll:44160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 44260 (WS:0, Poll:44260) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 44300 (WS:0, Poll:44300) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 44360 (WS:0, Poll:44360) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 44400 (WS:0, Poll:44400) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 44500 (WS:0, Poll:44500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 44600 (WS:0, Poll:44600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 44640 (WS:0, Poll:44640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 44700 (WS:0, Poll:44700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 44740 (WS:0, Poll:44740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 44800 (WS:0, Poll:44800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 44840 (WS:0, Poll:44840) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 44940 (WS:0, Poll:44940) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 45040 (WS:0, Poll:45040) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 45080 (WS:0, Poll:45080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 45140 (WS:0, Poll:45140) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 45180 (WS:0, Poll:45180) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 45280 (WS:0, Poll:45280) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 45380 (WS:0, Poll:45380) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 45420 (WS:0, Poll:45420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 45520 (WS:0, Poll:45520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 45620 (WS:0, Poll:45620) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 45660 (WS:0, Poll:45660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 45720 (WS:0, Poll:45720) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 45760 (WS:0, Poll:45760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 45860 (WS:0, Poll:45860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 45960 (WS:0, Poll:45960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 46000 (WS:0, Poll:46000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 46060 (WS:0, Poll:46060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 46100 (WS:0, Poll:46100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 46160 (WS:0, Poll:46160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 46200 (WS:0, Poll:46200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 46300 (WS:0, Poll:46300) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 46340 (WS:0, Poll:46340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 46400 (WS:0, Poll:46400) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 46440 (WS:0, Poll:46440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 46500 (WS:0, Poll:46500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 46540 (WS:0, Poll:46540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 46600 (WS:0, Poll:46600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 46640 (WS:0, Poll:46640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 46700 (WS:0, Poll:46700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 46740 (WS:0, Poll:46740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 46840 (WS:0, Poll:46840) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 46940 (WS:0, Poll:46940) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 46980 (WS:0, Poll:46980) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 47040 (WS:0, Poll:47040) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 47080 (WS:0, Poll:47080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 47160 (WS:0, Poll:47160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 47220 (WS:0, Poll:47220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 47260 (WS:0, Poll:47260) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 47320 (WS:0, Poll:47320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 47360 (WS:0, Poll:47360) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 47460 (WS:0, Poll:47460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 47560 (WS:0, Poll:47560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 47600 (WS:0, Poll:47600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 47660 (WS:0, Poll:47660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 47700 (WS:0, Poll:47700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 47760 (WS:0, Poll:47760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 47820 (WS:0, Poll:47820) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 47860 (WS:0, Poll:47860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 47960 (WS:0, Poll:47960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 48060 (WS:0, Poll:48060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 48100 (WS:0, Poll:48100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 48160 (WS:0, Poll:48160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 48200 (WS:0, Poll:48200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 48260 (WS:0, Poll:48260) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 48300 (WS:0, Poll:48300) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 48400 (WS:0, Poll:48400) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 48440 (WS:0, Poll:48440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 48500 (WS:0, Poll:48500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 48540 (WS:0, Poll:48540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 48600 (WS:0, Poll:48600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 48640 (WS:0, Poll:48640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 48740 (WS:0, Poll:48740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 48780 (WS:0, Poll:48780) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 48840 (WS:0, Poll:48840) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 48880 (WS:0, Poll:48880) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 48940 (WS:0, Poll:48940) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 48980 (WS:0, Poll:48980) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 49080 (WS:0, Poll:49080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 49180 (WS:0, Poll:49180) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 49220 (WS:0, Poll:49220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 49280 (WS:0, Poll:49280) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 49320 (WS:0, Poll:49320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 49420 (WS:0, Poll:49420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 49520 (WS:0, Poll:49520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 49560 (WS:0, Poll:49560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 49620 (WS:0, Poll:49620) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 49660 (WS:0, Poll:49660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 49720 (WS:0, Poll:49720) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 49760 (WS:0, Poll:49760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 49860 (WS:0, Poll:49860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 49900 (WS:0, Poll:49900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 49960 (WS:0, Poll:49960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 50000 (WS:0, Poll:50000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 50060 (WS:0, Poll:50060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 50100 (WS:0, Poll:50100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 50200 (WS:0, Poll:50200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 50240 (WS:0, Poll:50240) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 50300 (WS:0, Poll:50300) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 50340 (WS:0, Poll:50340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 50400 (WS:0, Poll:50400) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 50440 (WS:0, Poll:50440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 50540 (WS:0, Poll:50540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 50580 (WS:0, Poll:50580) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 50640 (WS:0, Poll:50640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 50680 (WS:0, Poll:50680) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 50740 (WS:0, Poll:50740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 50780 (WS:0, Poll:50780) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 50880 (WS:0, Poll:50880) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 50980 (WS:0, Poll:50980) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 51020 (WS:0, Poll:51020) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 51080 (WS:0, Poll:51080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 51120 (WS:0, Poll:51120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 51180 (WS:0, Poll:51180) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 51280 (WS:0, Poll:51280) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 51320 (WS:0, Poll:51320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 51380 (WS:0, Poll:51380) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 51420 (WS:0, Poll:51420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 51480 (WS:0, Poll:51480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 51520 (WS:0, Poll:51520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 51620 (WS:0, Poll:51620) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 51660 (WS:0, Poll:51660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 51720 (WS:0, Poll:51720) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 51760 (WS:0, Poll:51760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 51860 (WS:0, Poll:51860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 51900 (WS:0, Poll:51900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 51960 (WS:0, Poll:51960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 52000 (WS:0, Poll:52000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 52060 (WS:0, Poll:52060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 52100 (WS:0, Poll:52100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 52200 (WS:0, Poll:52200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 52300 (WS:0, Poll:52300) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 52400 (WS:0, Poll:52400) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 52440 (WS:0, Poll:52440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 52500 (WS:0, Poll:52500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 52540 (WS:0, Poll:52540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 52640 (WS:0, Poll:52640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 52740 (WS:0, Poll:52740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 52780 (WS:0, Poll:52780) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 52840 (WS:0, Poll:52840) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 52880 (WS:0, Poll:52880) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 52980 (WS:0, Poll:52980) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 53080 (WS:0, Poll:53080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 53120 (WS:0, Poll:53120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 53180 (WS:0, Poll:53180) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 53220 (WS:0, Poll:53220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 53320 (WS:0, Poll:53320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 53420 (WS:0, Poll:53420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 53460 (WS:0, Poll:53460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 53520 (WS:0, Poll:53520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 53560 (WS:0, Poll:53560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 53620 (WS:0, Poll:53620) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 53660 (WS:0, Poll:53660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 53760 (WS:0, Poll:53760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 53800 (WS:0, Poll:53800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 53860 (WS:0, Poll:53860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 53900 (WS:0, Poll:53900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 53960 (WS:0, Poll:53960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 54000 (WS:0, Poll:54000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 54100 (WS:0, Poll:54100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 54200 (WS:0, Poll:54200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 54300 (WS:0, Poll:54300) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 54400 (WS:0, Poll:54400) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 54440 (WS:0, Poll:54440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 54500 (WS:0, Poll:54500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 54540 (WS:0, Poll:54540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 54600 (WS:0, Poll:54600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 54640 (WS:0, Poll:54640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 54720 (WS:0, Poll:54720) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 54760 (WS:0, Poll:54760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 54820 (WS:0, Poll:54820) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 54920 (WS:0, Poll:54920) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 55020 (WS:0, Poll:55020) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 55060 (WS:0, Poll:55060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 55120 (WS:0, Poll:55120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 55160 (WS:0, Poll:55160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 55220 (WS:0, Poll:55220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 55260 (WS:0, Poll:55260) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 55320 (WS:0, Poll:55320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 55360 (WS:0, Poll:55360) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 55420 (WS:0, Poll:55420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 55460 (WS:0, Poll:55460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 55560 (WS:0, Poll:55560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 55660 (WS:0, Poll:55660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 55760 (WS:0, Poll:55760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 55800 (WS:0, Poll:55800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 55860 (WS:0, Poll:55860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 55900 (WS:0, Poll:55900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 55960 (WS:0, Poll:55960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 56000 (WS:0, Poll:56000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 56100 (WS:0, Poll:56100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 56200 (WS:0, Poll:56200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 56300 (WS:0, Poll:56300) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 56400 (WS:0, Poll:56400) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 56500 (WS:0, Poll:56500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 56600 (WS:0, Poll:56600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 56640 (WS:0, Poll:56640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 56700 (WS:0, Poll:56700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 56740 (WS:0, Poll:56740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 56800 (WS:0, Poll:56800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 56840 (WS:0, Poll:56840) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 56900 (WS:0, Poll:56900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 56940 (WS:0, Poll:56940) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 57000 (WS:0, Poll:57000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 57040 (WS:0, Poll:57040) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 57100 (WS:0, Poll:57100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 57140 (WS:0, Poll:57140) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 57240 (WS:0, Poll:57240) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 57340 (WS:0, Poll:57340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 57380 (WS:0, Poll:57380) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 57440 (WS:0, Poll:57440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 57480 (WS:0, Poll:57480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 57540 (WS:0, Poll:57540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 57580 (WS:0, Poll:57580) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 57640 (WS:0, Poll:57640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 57680 (WS:0, Poll:57680) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 57780 (WS:0, Poll:57780) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 57880 (WS:0, Poll:57880) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 57920 (WS:0, Poll:57920) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 57980 (WS:0, Poll:57980) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 58020 (WS:0, Poll:58020) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 58080 (WS:0, Poll:58080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 58120 (WS:0, Poll:58120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 58180 (WS:0, Poll:58180) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 58220 (WS:0, Poll:58220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 58320 (WS:0, Poll:58320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 58420 (WS:0, Poll:58420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 58460 (WS:0, Poll:58460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 58520 (WS:0, Poll:58520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 58560 (WS:0, Poll:58560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 58620 (WS:0, Poll:58620) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 58660 (WS:0, Poll:58660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 58720 (WS:0, Poll:58720) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 58760 (WS:0, Poll:58760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 58820 (WS:0, Poll:58820) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 58860 (WS:0, Poll:58860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 58920 (WS:0, Poll:58920) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 58960 (WS:0, Poll:58960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 59020 (WS:0, Poll:59020) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 59060 (WS:0, Poll:59060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 59120 (WS:0, Poll:59120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 59160 (WS:0, Poll:59160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 59220 (WS:0, Poll:59220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 59260 (WS:0, Poll:59260) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 59320 (WS:0, Poll:59320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 59360 (WS:0, Poll:59360) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 59420 (WS:0, Poll:59420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 59460 (WS:0, Poll:59460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 59520 (WS:0, Poll:59520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 59560 (WS:0, Poll:59560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 59660 (WS:0, Poll:59660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 59700 (WS:0, Poll:59700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 59800 (WS:0, Poll:59800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 59900 (WS:0, Poll:59900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 59940 (WS:0, Poll:59940) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 60000 (WS:0, Poll:60000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 60040 (WS:0, Poll:60040) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 60100 (WS:0, Poll:60100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 60140 (WS:0, Poll:60140) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 60240 (WS:0, Poll:60240) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 60340 (WS:0, Poll:60340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 60440 (WS:0, Poll:60440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 60480 (WS:0, Poll:60480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 60540 (WS:0, Poll:60540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 60580 (WS:0, Poll:60580) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 60640 (WS:0, Poll:60640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 60680 (WS:0, Poll:60680) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 60780 (WS:0, Poll:60780) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 60880 (WS:0, Poll:60880) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 60980 (WS:0, Poll:60980) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 61020 (WS:0, Poll:61020) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 61080 (WS:0, Poll:61080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 61120 (WS:0, Poll:61120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 61180 (WS:0, Poll:61180) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 61220 (WS:0, Poll:61220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 61320 (WS:0, Poll:61320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 61420 (WS:0, Poll:61420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 61520 (WS:0, Poll:61520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 61560 (WS:0, Poll:61560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 61620 (WS:0, Poll:61620) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 61660 (WS:0, Poll:61660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 61720 (WS:0, Poll:61720) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 61760 (WS:0, Poll:61760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 61820 (WS:0, Poll:61820) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 61860 (WS:0, Poll:61860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 61960 (WS:0, Poll:61960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 62060 (WS:0, Poll:62060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 62160 (WS:0, Poll:62160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 62200 (WS:0, Poll:62200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 62220 (WS:0, Poll:62220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 62260 (WS:0, Poll:62260) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 62320 (WS:0, Poll:62320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 62360 (WS:0, Poll:62360) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 62420 (WS:0, Poll:62420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 62460 (WS:0, Poll:62460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 62560 (WS:0, Poll:62560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 62600 (WS:0, Poll:62600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 62660 (WS:0, Poll:62660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 62700 (WS:0, Poll:62700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 62760 (WS:0, Poll:62760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 62800 (WS:0, Poll:62800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 62860 (WS:0, Poll:62860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 62900 (WS:0, Poll:62900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 63000 (WS:0, Poll:63000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 63040 (WS:0, Poll:63040) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 63100 (WS:0, Poll:63100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 63140 (WS:0, Poll:63140) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 63200 (WS:0, Poll:63200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 63240 (WS:0, Poll:63240) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 63300 (WS:0, Poll:63300) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 63340 (WS:0, Poll:63340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 63440 (WS:0, Poll:63440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 63540 (WS:0, Poll:63540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 63580 (WS:0, Poll:63580) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 63640 (WS:0, Poll:63640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 63680 (WS:0, Poll:63680) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 63740 (WS:0, Poll:63740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 63780 (WS:0, Poll:63780) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 63840 (WS:0, Poll:63840) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 63880 (WS:0, Poll:63880) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 63940 (WS:0, Poll:63940) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 63980 (WS:0, Poll:63980) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 64020 (WS:0, Poll:64020) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 64080 (WS:0, Poll:64080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 64120 (WS:0, Poll:64120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 64180 (WS:0, Poll:64180) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 64220 (WS:0, Poll:64220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 64280 (WS:0, Poll:64280) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 64320 (WS:0, Poll:64320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 64360 (WS:0, Poll:64360) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 64420 (WS:0, Poll:64420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 64460 (WS:0, Poll:64460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 64560 (WS:0, Poll:64560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 64660 (WS:0, Poll:64660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 64700 (WS:0, Poll:64700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 64760 (WS:0, Poll:64760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 64800 (WS:0, Poll:64800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 64860 (WS:0, Poll:64860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 64900 (WS:0, Poll:64900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 65000 (WS:0, Poll:65000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 65100 (WS:0, Poll:65100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 65200 (WS:0, Poll:65200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 65240 (WS:0, Poll:65240) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 65300 (WS:0, Poll:65300) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 65340 (WS:0, Poll:65340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 65400 (WS:0, Poll:65400) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 65440 (WS:0, Poll:65440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 65500 (WS:0, Poll:65500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 65540 (WS:0, Poll:65540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 65640 (WS:0, Poll:65640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 65740 (WS:0, Poll:65740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 65780 (WS:0, Poll:65780) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 65840 (WS:0, Poll:65840) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 65880 (WS:0, Poll:65880) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 65980 (WS:0, Poll:65980) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 66080 (WS:0, Poll:66080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 66180 (WS:0, Poll:66180) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 66280 (WS:0, Poll:66280) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 66380 (WS:0, Poll:66380) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 66420 (WS:0, Poll:66420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 66480 (WS:0, Poll:66480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 66520 (WS:0, Poll:66520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 66580 (WS:0, Poll:66580) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 66620 (WS:0, Poll:66620) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 66720 (WS:0, Poll:66720) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 66820 (WS:0, Poll:66820) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 66860 (WS:0, Poll:66860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 66920 (WS:0, Poll:66920) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 66960 (WS:0, Poll:66960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 67020 (WS:0, Poll:67020) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 67060 (WS:0, Poll:67060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 67100 (WS:0, Poll:67100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 67160 (WS:0, Poll:67160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 67200 (WS:0, Poll:67200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 67260 (WS:0, Poll:67260) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 67300 (WS:0, Poll:67300) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 67400 (WS:0, Poll:67400) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 67500 (WS:0, Poll:67500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 67600 (WS:0, Poll:67600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 67640 (WS:0, Poll:67640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 67700 (WS:0, Poll:67700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 67740 (WS:0, Poll:67740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 67800 (WS:0, Poll:67800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 67840 (WS:0, Poll:67840) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 67940 (WS:0, Poll:67940) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 68040 (WS:0, Poll:68040) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 68140 (WS:0, Poll:68140) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 68240 (WS:0, Poll:68240) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 68280 (WS:0, Poll:68280) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 68340 (WS:0, Poll:68340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 68440 (WS:0, Poll:68440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 68480 (WS:0, Poll:68480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 68540 (WS:0, Poll:68540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 68580 (WS:0, Poll:68580) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 68640 (WS:0, Poll:68640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 68680 (WS:0, Poll:68680) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 68740 (WS:0, Poll:68740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 68780 (WS:0, Poll:68780) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 68880 (WS:0, Poll:68880) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 68980 (WS:0, Poll:68980) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 69080 (WS:0, Poll:69080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 69120 (WS:0, Poll:69120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 69180 (WS:0, Poll:69180) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 69220 (WS:0, Poll:69220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 69280 (WS:0, Poll:69280) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 69320 (WS:0, Poll:69320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 69380 (WS:0, Poll:69380) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 69420 (WS:0, Poll:69420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 69480 (WS:0, Poll:69480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 69520 (WS:0, Poll:69520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 69580 (WS:0, Poll:69580) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 69620 (WS:0, Poll:69620) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 69680 (WS:0, Poll:69680) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 69720 (WS:0, Poll:69720) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 69820 (WS:0, Poll:69820) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 69920 (WS:0, Poll:69920) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 70020 (WS:0, Poll:70020) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 70060 (WS:0, Poll:70060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 70120 (WS:0, Poll:70120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 70160 (WS:0, Poll:70160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 70220 (WS:0, Poll:70220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 70260 (WS:0, Poll:70260) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 70320 (WS:0, Poll:70320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 70360 (WS:0, Poll:70360) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 70420 (WS:0, Poll:70420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 70460 (WS:0, Poll:70460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 70560 (WS:0, Poll:70560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 70660 (WS:0, Poll:70660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 70760 (WS:0, Poll:70760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 70860 (WS:0, Poll:70860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 70960 (WS:0, Poll:70960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 71060 (WS:0, Poll:71060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 71100 (WS:0, Poll:71100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 71160 (WS:0, Poll:71160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 71200 (WS:0, Poll:71200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 71260 (WS:0, Poll:71260) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 71300 (WS:0, Poll:71300) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 71400 (WS:0, Poll:71400) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 71500 (WS:0, Poll:71500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 71540 (WS:0, Poll:71540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 71600 (WS:0, Poll:71600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 71640 (WS:0, Poll:71640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 71700 (WS:0, Poll:71700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 71740 (WS:0, Poll:71740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 71800 (WS:0, Poll:71800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 71840 (WS:0, Poll:71840) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 71900 (WS:0, Poll:71900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 71940 (WS:0, Poll:71940) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 72000 (WS:0, Poll:72000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 72040 (WS:0, Poll:72040) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 72140 (WS:0, Poll:72140) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 72240 (WS:0, Poll:72240) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 72340 (WS:0, Poll:72340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 72380 (WS:0, Poll:72380) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 72440 (WS:0, Poll:72440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 72480 (WS:0, Poll:72480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 72540 (WS:0, Poll:72540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 72580 (WS:0, Poll:72580) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 72640 (WS:0, Poll:72640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 72680 (WS:0, Poll:72680) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 72740 (WS:0, Poll:72740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 72780 (WS:0, Poll:72780) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 72840 (WS:0, Poll:72840) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 72880 (WS:0, Poll:72880) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 72980 (WS:0, Poll:72980) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 73080 (WS:0, Poll:73080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 73180 (WS:0, Poll:73180) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 73280 (WS:0, Poll:73280) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 73320 (WS:0, Poll:73320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 73380 (WS:0, Poll:73380) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 73420 (WS:0, Poll:73420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 73480 (WS:0, Poll:73480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 73520 (WS:0, Poll:73520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 73580 (WS:0, Poll:73580) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 73620 (WS:0, Poll:73620) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 73720 (WS:0, Poll:73720) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 73820 (WS:0, Poll:73820) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 73920 (WS:0, Poll:73920) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 74020 (WS:0, Poll:74020) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 74120 (WS:0, Poll:74120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 74160 (WS:0, Poll:74160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 74220 (WS:0, Poll:74220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 74260 (WS:0, Poll:74260) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 74320 (WS:0, Poll:74320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 74360 (WS:0, Poll:74360) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 74420 (WS:0, Poll:74420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 74460 (WS:0, Poll:74460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 74560 (WS:0, Poll:74560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 74660 (WS:0, Poll:74660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 74760 (WS:0, Poll:74760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 74800 (WS:0, Poll:74800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 74860 (WS:0, Poll:74860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 74900 (WS:0, Poll:74900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 74960 (WS:0, Poll:74960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 75000 (WS:0, Poll:75000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 75060 (WS:0, Poll:75060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 75100 (WS:0, Poll:75100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 75160 (WS:0, Poll:75160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 75200 (WS:0, Poll:75200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 75260 (WS:0, Poll:75260) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 75300 (WS:0, Poll:75300) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 75360 (WS:0, Poll:75360) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 75400 (WS:0, Poll:75400) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 75460 (WS:0, Poll:75460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 75500 (WS:0, Poll:75500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 75600 (WS:0, Poll:75600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 75700 (WS:0, Poll:75700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 75800 (WS:0, Poll:75800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 75900 (WS:0, Poll:75900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 75940 (WS:0, Poll:75940) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 76000 (WS:0, Poll:76000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 76040 (WS:0, Poll:76040) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 76100 (WS:0, Poll:76100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 76140 (WS:0, Poll:76140) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 76200 (WS:0, Poll:76200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 76240 (WS:0, Poll:76240) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 76300 (WS:0, Poll:76300) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 76340 (WS:0, Poll:76340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 76400 (WS:0, Poll:76400) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 76440 (WS:0, Poll:76440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 76500 (WS:0, Poll:76500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 76540 (WS:0, Poll:76540) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 76600 (WS:0, Poll:76600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 76640 (WS:0, Poll:76640) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 76740 (WS:0, Poll:76740) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 76840 (WS:0, Poll:76840) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 76880 (WS:0, Poll:76880) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 76940 (WS:0, Poll:76940) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 76980 (WS:0, Poll:76980) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 77040 (WS:0, Poll:77040) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 77080 (WS:0, Poll:77080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 77140 (WS:0, Poll:77140) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 77180 (WS:0, Poll:77180) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 77240 (WS:0, Poll:77240) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 77280 (WS:0, Poll:77280) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 77340 (WS:0, Poll:77340) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 77380 (WS:0, Poll:77380) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 77440 (WS:0, Poll:77440) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 77480 (WS:0, Poll:77480) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 77580 (WS:0, Poll:77580) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 77680 (WS:0, Poll:77680) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 77780 (WS:0, Poll:77780) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 77820 (WS:0, Poll:77820) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 77880 (WS:0, Poll:77880) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 77920 (WS:0, Poll:77920) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 77980 (WS:0, Poll:77980) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 78020 (WS:0, Poll:78020) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 78080 (WS:0, Poll:78080) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 78120 (WS:0, Poll:78120) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 78220 (WS:0, Poll:78220) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 78320 (WS:0, Poll:78320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 78420 (WS:0, Poll:78420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 78520 (WS:0, Poll:78520) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 78560 (WS:0, Poll:78560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 78620 (WS:0, Poll:78620) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 78660 (WS:0, Poll:78660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 78720 (WS:0, Poll:78720) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 78760 (WS:0, Poll:78760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 78860 (WS:0, Poll:78860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 78960 (WS:0, Poll:78960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 79060 (WS:0, Poll:79060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 79160 (WS:0, Poll:79160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 79200 (WS:0, Poll:79200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 79260 (WS:0, Poll:79260) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 79320 (WS:0, Poll:79320) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 79360 (WS:0, Poll:79360) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 79420 (WS:0, Poll:79420) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 79460 (WS:0, Poll:79460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 79560 (WS:0, Poll:79560) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 79660 (WS:0, Poll:79660) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 79760 (WS:0, Poll:79760) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 79860 (WS:0, Poll:79860) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 79960 (WS:0, Poll:79960) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 80000 (WS:0, Poll:80000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 80060 (WS:0, Poll:80060) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 80100 (WS:0, Poll:80100) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 80160 (WS:0, Poll:80160) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 80200 (WS:0, Poll:80200) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 80260 (WS:0, Poll:80260) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 80300 (WS:0, Poll:80300) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 80360 (WS:0, Poll:80360) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 80400 (WS:0, Poll:80400) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 80460 (WS:0, Poll:80460) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 80500 (WS:0, Poll:80500) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 80600 (WS:0, Poll:80600) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 80700 (WS:0, Poll:80700) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 80800 (WS:0, Poll:80800) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 80900 (WS:0, Poll:80900) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+[Heartbeat] Ticks: 81000 (WS:0, Poll:81000) | N:25424.65 | BN:61047.3 | VIX:14.15 | S:82225.92
+127.0.0.1 - - [24/Feb/2026 18:35:38] "GET /socket.io/?EIO=4&transport=websocket HTTP/1.1" 500 -
+Error on request:
+Traceback (most recent call last):
+  File "C:\Users\RCG\AppData\Roaming\Python\Python314\site-packages\werkzeug\serving.py", line 370, in run_wsgi
+    execute(self.server.app)
+    ~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\RCG\AppData\Roaming\Python\Python314\site-packages\werkzeug\serving.py", line 336, in execute
+    write(b"")
+    ~~~~~^^^^^
+  File "C:\Users\RCG\AppData\Roaming\Python\Python314\site-packages\werkzeug\serving.py", line 261, in write
+    assert status_set is not None, "write() before start_response"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: write() before start_response
+[SocketIO] Client connected. Total ticks so far: 81032
+[StraddleManager] !!! MATCH TRIGGER !!! 09:15:00. Launching capture cluster...
+[StraddleManager] Loaded expiry matrix for today (2026-02-25).
+[StraddleManager] SKIPPING nifty_weekly1 -> No expiry date found in DB.
+[StraddleManager] SKIPPING nifty_weekly4 -> No expiry date found in DB.
+[StraddleManager] SKIPPING sensex_weekly4 -> No expiry date found in DB.
+[StraddleManager] SKIPPING nifty_monthly -> No expiry date found in DB.
+[StraddleManager] SKIPPING banknifty_monthly -> No expiry date found in DB.
+[StraddleManager] SKIPPING stocks_monthly -> No expiry date found in DB.
+[StraddleManager] Found 6 tasks to capture for 09:15:00
+[Capture Err] No Spot for NIFTY
+[Capture Err] No Spot for NIFTY
+[Capture Err] No Spot for SENSEX
+[Capture Err] No Spot for SENSEX
+[Capture Err] No Spot for SENSEX
+[Capture Err] No Spot for SENSEX
+[StraddleManager] !!! MATCH TRIGGER !!! 09:20:00. Launching capture cluster...
+[StraddleManager] Loaded expiry matrix for today (2026-02-25).
+[StraddleManager] SKIPPING nifty_weekly1 -> No expiry date found in DB.
+[StraddleManager] SKIPPING nifty_weekly4 -> No expiry date found in DB.
+[StraddleManager] SKIPPING sensex_weekly4 -> No expiry date found in DB.
+[StraddleManager] SKIPPING nifty_monthly -> No expiry date found in DB.
+[StraddleManager] SKIPPING banknifty_monthly -> No expiry date found in DB.
+[StraddleManager] SKIPPING stocks_monthly -> No expiry date found in DB.
+[StraddleManager] Found 6 tasks to capture for 09:20:00
+[Capture Err] No Spot for NIFTY
+[Capture Err] No Spot for SENSEX
+[Capture Err] No Spot for SENSEX
+[Capture Err] No Spot for NIFTY
+[Capture Err] No Spot for SENSEX
+[Capture Err] No Spot for SENSEX
